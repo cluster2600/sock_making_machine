@@ -1,0 +1,36 @@
+{
+  "application": "Isaac Sim 6.3",
+  "renderer": "RTX RayTracedLighting",
+  "gpu": "NVIDIA GeForce RTX 4080",
+  "scope": "Kinematic playback with a simulated yarn feed controller",
+  "kit": "110.4.2+production.399290.36ca6bbb.gl",
+  "usd_samples": 1445,
+  "usd_time_codes_per_second": 12,
+  "captures": 1075,
+  "render_seconds": 296.31,
+  "rounds": 57,
+  "picker_stops": 104,
+  "picks": 105,
+  "passes": 102,
+  "film": {
+    "frames": 2682,
+    "rate": 24,
+    "seconds": 111.75,
+    "chapters": 20,
+    "source_frames_compared": 1075
+  },
+  "sha256": {
+    "V3.usdc": "4fbd1a7383944ebbf6cc66091c37476c7771d0208df8478e88dbbb7cfa044e44",
+    "Nissen-V3-USD.zip": "9ab96173181a94287946f14534da8e818fa841a13fb7ecb4f17f8bb151635e83",
+    "Nissen-V3.mp4": "ce8117225b5aea6384f10d983b621c54e9bda6596e34851a4de89217d3f3a5ef",
+    "Nissen-V3.csv": "dda0f97194a94ed37dc69e255c0c244d684cfd4717299f30d6640c33aca3a490",
+    "returned_capture_archive": "82266d1ac8c5a06497e8a509370a503a0cc251b356df17ae44e04b2813886461"
+  },
+  "kit_log": {
+    "errors": 0,
+    "warnings": [
+      "Hydra used smooth normals on an update of the BlueGrey mesh.",
+      "The capture plugin repeatedly acquired the filesystem interface."
+    ]
+  }
+}

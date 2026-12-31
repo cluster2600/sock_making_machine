@@ -4,6 +4,16 @@ A reversible robotic conversion concept for an antique circular sock knitter wit
 
 [Interactive simulator](Nissen.html) · [38-second demonstration](Nissen.mp4) · [Five-page engineering brief](Nissen.pdf)
 
+## V3 · One sock in Isaac Sim
+
+[Watch the complete cycle](v3/Nissen-V3.mp4) · [Download the OpenUSD stage](v3/Nissen-V3-USD.zip) · [Chapters, checks and replay instructions](v3/README.md)
+
+The V3 model follows the blue-grey sock from cast-on to hand finishing. Watch the heel turn at 0:28, the feed respond to extra drag at 1:00 and the two-needle toe return at 1:25. The film identifies each operator step.
+
+[![Isaac Sim view of the Nissen retrofit and live needle diagram](v3/preview.jpg)](v3/README.md)
+
+## Original picker design
+
 ![A bench-mounted curved rail carries a needle picker around the front of the machine. A servo connects to the crank hub on the right.](Nissen-layout.png)
 
 ## Try the simulator
@@ -39,7 +49,7 @@ Open [the twin viewer](twin/index.html) locally for the synthetic demo. The [set
 
 ## Prototype status
 
-The simulator visualises needle selections only. It has no machine-control output. The operator handles yarn changes, ribber transfers, rejoining and toe closure. The first proposed test uses three spare needles to check whether the picker can grip and release the centre shank without disturbing either neighbour or the yarn.
+The original HTML simulator visualises needle selections and assumes manual yarn changes. V3 adds a modelled two-colour feeder and dancer roller. Both require operator setup, ribber transfers, rejoining and toe closure. Neither drives hardware. The first proposed test uses three spare needles to check whether the picker can grip and release the centre shank without disturbing either neighbour or the yarn.
 
 The physical Nissen has yet to be measured or tested. The [engineering brief](Nissen.pdf) identifies the required clearance, force, timing and safeguarding checks. The drawings are conceptual and have no fabrication dimensions.
 
