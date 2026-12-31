@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Optional: render the bench twin poses on the gemateg workstation (Isaac Sim).
 
-STATUS 2026-12-31: ready-to-run bundle prepared (not yet executed — it needs
-one command inside the owner's RDP session; see below). The clearances/grip
-verdicts do not depend on this render (analytic + CAD-boolean checked).
+The separate job bundle completed on 2026-12-31. All 12 renders were verified.
+This optional loader was not used for that run. Clearance and grip estimates
+come from geometry and analysis.
 
 Prepared bundle (proven Bigboy pattern, hash-pinned):
   ~/projects/Computenordic/Twin45-Bridge/NissenBench-20261231/

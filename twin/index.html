@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nissen · Optical twin</title>
+<style>
+:root{--ink:#173440;--dim:#506570;--line:#d3dad6;--teal:#126c69;--rust:#bc4426;--paper:#f8f8f4;--mono:ui-monospace,"SF Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#eeefea;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1440px;margin:auto;padding:clamp(16px,3vw,44px)}
+header,.flex,.badge,.switch,footer,.key{display:flex;align-items:center;gap:12px}
+header,.flex,footer{justify-content:space-between}
+header{margin:0 0 24px;flex-wrap:wrap}
+h1,h2,p,figure,dl,dd{margin:0}
+h1{font-size:24px;letter-spacing:-.8px;font-weight:730}
+h1 span{font-weight:410;color:var(--dim);margin-left:8px}
+h2{font-size:17px;letter-spacing:-.35px;font-weight:660}
+.badge{border-radius:6px;padding:7px 12px;gap:8px;font-size:13px;font-weight:630;background:#e0e6e5}
+[data-source=demo] #source{background:#f8e4bf;color:#79430c}
+[data-source=camera] #source{background:#d2eae2;color:#0c5c52}
+#signal{display:flex;align-items:center;gap:8px;color:#8d3a1b;font-size:14px;font-weight:610}
+#signal:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+[data-status=tracking] #signal{color:var(--teal)}
+.grid{display:grid;grid-template-columns:minmax(0,1.88fr) minmax(355px,1fr);gap:18px}
+figure,aside{background:var(--paper);border:1px solid #cdd5d1;border-radius:14px;overflow:hidden;box-shadow:0 2px 3px #11222a05}
+figure{display:flex;flex-direction:column}
+.bar{padding:16px 22px;border-bottom:1px solid var(--line)}
+.switch{gap:0;background:#e7eae5;padding:3px;border-radius:8px}
+button{font:600 13px/1.15 system-ui;color:var(--dim);border:none;border-radius:5px;padding:7px 12px;background:transparent;cursor:pointer}
+button:hover{color:var(--teal)}
+button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 3px #11222a25}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#stage{display:grid;place-items:center;flex:1;position:relative;background-color:#f3f4ee;background-image:linear-gradient(#2747540b 1px,transparent 1px),linear-gradient(90deg,#2747540b 1px,transparent 1px);background-size:24px 24px;background-position:center}
+#machine{display:block;width:100%;max-height:calc(100vh - 260px);min-height:400px}
+#machine text{fill:#354f58;font:600 14px var(--mono)}
+#machine .callout text{font:580 15px system-ui}
+#machine .callout{fill:none;stroke:#55757c;stroke-width:1.2}
+#machine text{stroke:none}
+#marker{color:#ed562c}
+body:not([data-status=tracking]) #marker{color:#757873}
+#message{position:absolute;bottom:12px;max-width:95%;text-align:center;padding:7px 14px;border:1px solid #dcad93;background:#fff5e8eb;color:#893713;border-radius:7px;font-size:13px;font-weight:600}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+.key{gap:8px;color:var(--ink);font-weight:550}
+.key:before{content:"";width:10px;height:10px;background:#ed562c;border-radius:50%}
+body:not([data-status=tracking]) .key:before{background:#757873}
+aside{display:flex;flex-direction:column;padding:24px 26px}
+.kicker,dt{color:var(--dim);font:600 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.angle{font-size:clamp(54px,5.6vw,80px);line-height:1.1;font-weight:570;letter-spacing:-.055em;margin:4px 0}
+.explain,footer{font-size:13px;color:var(--dim)}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:19px 12px;padding:22px 0;margin:22px 0;border-block:1px solid var(--line)}
+dd{font-size:clamp(20px,2vw,27px);font-weight:580;letter-spacing:-.035em;margin-top:3px}
+dd small{white-space:nowrap;color:var(--dim);font-size:13px;font-weight:470;letter-spacing:0}
+#history{display:block;width:100%;height:140px;flex:1 0 126px;margin-top:12px}
+#history text{fill:var(--dim);font:12px var(--mono)}
+#reason{overflow-wrap:anywhere;line-height:1.4}
+footer{padding:16px 2px 0;gap:6px 22px;flex-wrap:wrap}
+footer span{font:12px/1.35 var(--mono)}
+[hidden]{display:none!important}
+@media(max-width:950px){
+ .grid{grid-template-columns:minmax(0,1fr) 320px;gap:12px}
+ aside{padding:20px}
+ .bar,figcaption{padding:14px 16px}
+ .bar h2{font-size:15px}
+ button{padding:7px 10px}
+}
+@media(max-width:780px){
+ main{max-width:670px;padding:14px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ header{margin:0 0 16px}
+ h1{font-size:21px}
+ #machine{min-height:unset;max-height:none}
+ .angle{font-size:52px}
+ aside{padding:18px}
+ dl{margin:14px 0;padding:14px 0;gap:13px}
+ figcaption{font-size:12px;gap:6px}
+ #history{height:128px}
+ .bar{padding:11px 14px}
+}
+@media(max-width:520px){
+ header .flex{width:100%}
+ header .flex:first-child{justify-content:start}
+ .bar{gap:6px}
+ button{padding:8px 9px;font-size:12px}
+ #machine text{font-size:21px}
+ #machine .callout{display:none}
+ .key{width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="flex">
+    <svg width="39" height="39" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <rect width="40" height="40" rx="10" fill="#173440"/>
+      <circle cx="20" cy="20" r="12.5" stroke="#edf4ec" stroke-width="3.5" stroke-dasharray="1.5 2.07"/>
+      <circle cx="20" cy="20" r="8" stroke="#edf4ec" stroke-width="1.5"/>
+      <path d="M20 20L29 11" stroke="#ff8559" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <h1>Nissen <span>Optical twin</span></h1>
+  </div>
+  <div class="flex" role="status"><div id="source" class="badge">Connecting</div><div id="signal">Waiting</div></div>
+</header>
+<div class="grid">
+<figure>
+  <div class="flex bar">
+    <h2>Circular sock knitter</h2>
+    <div class="switch" role="group" aria-label="Machine view">
+      <button id="angled" aria-pressed="true">Angled</button>
+      <button id="top" aria-pressed="false">Top</button>
+    </div>
+  </div>
+  <div id="stage">
+    <svg id="machine" viewBox="0 0 720 528" role="img" aria-label="Illustrative Nissen knitter. The coloured marker shows the cam shell angle relative to the stationary needle bed.">
+    <defs>
+      <linearGradient id="iron">
+        <stop stop-color="#132832"/><stop offset=".17" stop-color="#405c65"/><stop offset=".32" stop-color="#26404b"/>
+        <stop offset=".65" stop-color="#172e38"/><stop offset=".89" stop-color="#314b55"/><stop offset="1" stop-color="#10242e"/>
+      </linearGradient>
+      <linearGradient id="steel">
+        <stop stop-color="#45616a"/><stop offset=".12" stop-color="#cad4d2"/><stop offset=".25" stop-color="#97abad"/>
+        <stop offset=".55" stop-color="#60787c"/><stop offset=".76" stop-color="#c2cdcc"/><stop offset="1" stop-color="#48656a"/>
+      </linearGradient>
+      <linearGradient id="brass"><stop stop-color="#876133"/><stop offset=".28" stop-color="#f4ce89"/><stop offset=".8" stop-color="#b58546"/><stop offset="1" stop-color="#83582e"/></linearGradient>
+      <linearGradient id="wool"><stop stop-color="#233c51"/><stop offset=".38" stop-color="#5d7d95"/><stop offset=".88" stop-color="#334f65"/><stop offset="1" stop-color="#1d3346"/></linearGradient>
+      <linearGradient id="toe"><stop stop-color="#923721"/><stop offset=".4" stop-color="#e46642"/><stop offset="1" stop-color="#a03722"/></linearGradient>
+      <pattern id="ribs" width="10" height="6" patternUnits="userSpaceOnUse">
+        <path d="M0 0v6M1 0v6" stroke="#0b1c303d"/>
+        <path d="M3 0l1.5 3L6 0M7 3l1.5 3L10 3" fill="none" stroke="#ffffff26" stroke-width="1"/>
+      </pattern>
+      <g id="bolt"><ellipse rx="7" ry="4.5" cy="1" fill="#172d35"/><ellipse rx="6.5" ry="4" fill="url(#steel)" stroke="#24383c"/><path d="M-4 -1l8 2" stroke="#16323e" stroke-width="1.7"/></g>
+      <g id="needle"><path d="M0 0v-29q0-5 2.3-4q1.6 1 .3 3" fill="none" stroke="#243f47" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M.3 -1v-28q0-4 1.8-3.6" fill="none" stroke="#e3eeeb" stroke-width=".9"/>
+      </g>
+    </defs>
+    <g id="perspective">
+      <ellipse cx="340" cy="486" rx="223" ry="21" fill="#223a4510"/>
+      <!-- Yarn mast, bobbin and feed. -->
+      <path d="M219 276V65q0-12 12-12H369" stroke="#16333d" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M217 268V61q0-10 14-10H368" stroke="#9db0b1" stroke-width="1.6" fill="none"/>
+      <path d="M215 95h8v15h-8zM215 199h8v15h-8z" fill="url(#brass)"/>
+      <ellipse cx="369" cy="53" rx="8" ry="6" fill="#f6f6ef" stroke="#9a743b" stroke-width="3"/>
+      <path d="M98 336h60l-16-124h-28Z" fill="url(#wool)"/>
+      <path d="M98 336h60l-16-124h-28Z" fill="url(#ribs)"/>
+      <ellipse cx="128" cy="212" rx="14" ry="5" fill="#67879e"/><ellipse cx="128" cy="212" rx="6" ry="3" fill="#203544"/>
+      <path d="M128 212L214 53H369L314 193" fill="none" stroke="#476882" stroke-width="1.6"/>
+      <path d="M211 49h15v10h-15z" fill="url(#brass)"/>
+      <!-- Weighted sock illustration. -->
+      <path d="M262 325q0 68 20 125q68 35 136 0q20-57 20-125Z" fill="url(#wool)"/>
+      <path d="M278 437q72 29 144 0l-10 29q-62 34-124 0Z" fill="url(#toe)"/>
+      <path d="M262 325q1 75 26 141q62 34 124 0q25-66 26-141Z" fill="url(#ribs)"/>
+      <path d="M288 466q62 29 124 0" stroke="#172f39" fill="none" stroke-width="5"/>
+      <path d="M350 478v17" stroke="#1e343d" stroke-width="5"/>
+      <rect x="329" y="491" width="42" height="21" rx="5" fill="url(#iron)"/><ellipse cx="350" cy="493" rx="19" ry="3" fill="#54717b"/>
+      <!-- Base casting and hand crank. -->
+      <path d="M77 317l45-27h392l75 43v20l-82 36H153l-76-45Z" fill="url(#iron)" stroke="#10262f" stroke-width="2"/>
+      <path d="M77 317l45-27h392l75 43-82 36H153Z" fill="#61787c" stroke="#1b3439" stroke-width="2"/>
+      <use href="#bolt" x="158" y="353"/><use href="#bolt" x="514" y="353"/>
+      <ellipse cx="128" cy="328" rx="36" ry="12" fill="#182e37"/><ellipse cx="128" cy="324" rx="36" ry="12" fill="#426075"/>
+      <path d="M139 293v24a211 87 0 0 0 422 0v-24Z" fill="url(#iron)" stroke="#10262f" stroke-width="2"/>
+      <ellipse cx="350" cy="294" rx="211" ry="86" fill="#405a60" stroke="#152c35" stroke-width="3"/>
+      <path d="M154 294v10a196 77 0 0 0 392 0v-10Z" fill="url(#steel)"/>
+      <ellipse cx="350" cy="294" rx="196" ry="77" fill="#243c45" stroke="#12252f" stroke-width="3"/>
+      <g transform="translate(562 339)">
+        <ellipse rx="37" ry="49" fill="#142832"/><ellipse cx="8" rx="35" ry="48" fill="url(#iron)" stroke="#10242c" stroke-width="2"/>
+        <ellipse cx="8" rx="28" ry="39" fill="#152b35" stroke="#557078" stroke-width="2"/>
+        <ellipse cx="12" rx="14" ry="17" fill="url(#brass)"/>
+        <path d="M18 2l36 72" stroke="#112631" stroke-width="16" stroke-linecap="round"/>
+        <path d="M15 4l36 72" stroke="#61757a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M54 74l24-7" stroke="#af874a" stroke-width="10"/>
+        <path d="M77 67l37-11" stroke="#9a5e34" stroke-width="22" stroke-linecap="round"/>
+        <path d="M75 62l37-11" stroke="#d8a171" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <!-- Shell, brass trim, stationary bed, fixed needles. -->
+      <path d="M161 210v79a189 75 0 0 0 378 0v-79Z" fill="url(#iron)" stroke="#152a34" stroke-width="2"/>
+      <path d="M161 272a189 80 0 0 0 378 0v9a189 80 0 0 1-378 0Z" fill="url(#brass)"/>
+      <path d="M161 216a189 86 0 0 0 378 0v6a189 86 0 0 1-378 0Z" fill="url(#steel)"/>
+      <ellipse cx="350" cy="210" rx="189" ry="87" fill="#798e90" stroke="#17313b" stroke-width="2"/>
+      <ellipse cx="350" cy="210" rx="182" ry="83" fill="#24424c" stroke="#acbebd" stroke-width="2"/>
+      <ellipse cx="350" cy="210" rx="161" ry="73" fill="#112932"/>
+      <path d="M197 189v22a153 69 0 0 0 306 0v-22Z" fill="url(#steel)" stroke="#122b34"/>
+      <ellipse cx="350" cy="189" rx="153" ry="69" fill="#98aeb1" stroke="#263f47" stroke-width="2"/>
+      <g id="slots"></g>
+      <ellipse cx="350" cy="189" rx="133" ry="59" fill="#112933" stroke="#c39655" stroke-width="3"/>
+      <ellipse cx="350" cy="198" rx="119" ry="48" fill="url(#wool)" stroke="#47637b" stroke-width="2"/>
+      <ellipse cx="350" cy="198" rx="119" ry="48" fill="url(#ribs)"/>
+      <ellipse cx="350" cy="201" rx="92" ry="33" fill="#162d3a"/>
+      <g id="hooks"></g>
+      <g class="callout">
+        <path d="M242 162H169L132 125H39"/><circle cx="242" cy="162" r="3" fill="#55757c"/>
+        <text x="39" y="116">Needle bed</text>
+        <path d="M510 282H569L601 250H689"/><circle cx="510" cy="282" r="3" fill="#fff"/>
+        <text x="689" y="241" text-anchor="end">Cam shell</text>
+      </g>
+    </g>
+    <g id="overhead" display="none">
+      <rect x="101" y="188" width="498" height="152" rx="24" fill="url(#iron)"/>
+      <use href="#bolt" x="127" y="209"/><use href="#bolt" x="127" y="319"/>
+      <use href="#bolt" x="573" y="209"/><use href="#bolt" x="573" y="319"/>
+      <g transform="translate(350 264)">
+        <circle r="205" fill="#203b46"/><circle r="199" fill="none" stroke="url(#brass)" stroke-width="6"/>
+        <circle r="176" fill="url(#steel)" stroke="#101f28" stroke-width="5"/>
+        <g id="radial"></g>
+        <circle r="142" fill="#172f3a" stroke="url(#brass)" stroke-width="4"/>
+        <circle r="127" stroke="url(#wool)" stroke-width="22" fill="none"/>
+      </g>
+    </g>
+    <g id="scale"></g>
+    <g id="marker" display="none">
+      <circle r="14" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle r="9" fill="currentColor" stroke="white" stroke-width="3"/>
+    </g>
+    </svg>
+    <p id="message">Waiting for a sample</p>
+  </div>
+  <figcaption><span class="key" id="legend">Shell marker</span><span><span id="count"></span>Fixed bed · Illustration</span></figcaption>
+</figure>
+<aside aria-label="Readings">
+  <div class="kicker">Cam shell angle</div>
+  <div id="angle" class="angle">—</div>
+  <p class="explain">Clockwise from 12 o’clock</p>
+  <dl>
+    <div><dt>Speed</dt><dd><span id="rpm">—</span> <small>rpm</small></dd></div>
+    <div><dt>Direction</dt><dd id="direction">—</dd></div>
+    <div><dt>Slot position</dt><dd id="slot">—</dd></div>
+    <div><dt>Sample age</dt><dd><span id="age">—</span> <small id="unit">ms</small></dd></div>
+  </dl>
+  <div class="flex"><h2>Angle history</h2>
+    <div class="switch" role="group" aria-label="History window">
+      <button id="short" aria-pressed="true">10 s</button>
+      <button id="long" aria-pressed="false">30 s</button>
+    </div>
+  </div>
+  <svg id="history" role="img" aria-label="Cam angle over time. Gaps indicate missing samples or zero crossings."></svg>
+  <p id="reason" class="explain"></p>
+</aside>
+</div>
+<footer><p>Only the shell marker follows the input. Needle positions, crank and fabric are illustrative.</p><span id="meta"></span></footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const sources = { demo:"Synthetic demo", camera:"Live camera", replay:"Replay · recorded", video:"Video · recorded" };
+const signals = { waiting:"Waiting", tracking:"Tracking", stale:"Stale frame", lost:"Marker lost", offline:"Disconnected" };
+let overhead = false, windowMs = 10000, count = 0, lastAngle = null, source = "", lastSeq = null;
+const historyPoints = [];
+function point(deg, r, y, aspect) {
+  const a = deg * Math.PI / 180;
+  return [350 + r * Math.sin(a), y - r * Math.cos(a) * aspect];
+}
+function drawBed(n) {
+  let slots = "", hooks = "", radial = "";
+  for (let i = 0; i < n; i++) {
+    const a = 360 * i / n;
+    const [x,y] = point(a,147,189,.45);
+    const [u,v] = point(a,153,189,.45);
+    slots += '<path d="M'+point(a,134,189,.45)+'L'+[u,v]+(v>189?'v21':'')+'" stroke="#274552" stroke-width="2" fill="none"/>';
+    hooks += '<use href="#needle" x="'+x+'" y="'+y+'"/>';
+    radial += '<g transform="rotate('+a+')"><path d="M0 -145v-30" stroke="#29424b" stroke-width="3"/><circle cy="-150" r="2.2" fill="white"/></g>';
+  }
+  $("slots").innerHTML = slots;
+  $("hooks").innerHTML = hooks;
+  $("radial").innerHTML = radial;
+}
+function position() {
+  $("marker").setAttribute("display", lastAngle === null ? "none" : "inline");
+  if (lastAngle !== null) {
+    const p = overhead ? point(lastAngle,188,264,1) : point(lastAngle,173,210,.46);
+    $("marker").setAttribute("transform","translate("+p+")");
+  }
+}
+function view(top) {
+  overhead = top;
+  $("angled").setAttribute("aria-pressed",!top);
+  $("top").setAttribute("aria-pressed",top);
+  $("perspective").setAttribute("display",top ? "none":"inline");
+  $("overhead").setAttribute("display",top ? "inline":"none");
+  let scale = "";
+  for (let a = 0; a < 360; a += 5) {
+    const tick = r => point(a,r,top ? 264:210,top ? 1:.59);
+    if (!top && a > 98 && a < 262) continue;
+    scale += '<path d="M'+tick(211)+'L'+tick(a%30 ? 216:223)+'" stroke="'+(top && Math.abs(a%180-90)<22 ? "#dbede9":"#647c80")+'" stroke-width="'+(a%30?1:2)+'"/>';
+    if (a%90 === 0) {
+      const [x,y] = tick(top && a%180 ? 285 : 241);
+      scale += '<text text-anchor="middle" x="'+x+'" y="'+(y+(!top && a===270 ? -19:5))+'">'+a+'°</text>';
+    }
+  }
+  $("scale").innerHTML = scale;
+  position();
+}
+function chart() {
+  const svg = $("history"), w = svg.clientWidth, h = svg.clientHeight;
+  const y = a => 12 + (1 - a/360) * (h - 44);
+  let content = "";
+  for (const a of [360,180,0]) {
+    content += '<text y="'+(y(a)+4)+'">'+a+'°</text><path d="M39 '+y(a)+'H'+(w-2)+'" stroke="#d6ddda"/>';
+  }
+  content += '<text x="39" y="'+(h-9)+'">−'+windowMs/1000+' s</text><text text-anchor="end" x="'+w+'" y="'+(h-9)+'">Now</text>';
+  const now = performance.now();
+  let path = "", prev, end = "";
+  for (const p of historyPoints) {
+    if (now-p.time > windowMs || p.angle === null) { prev = null; end = ""; continue; }
+    const x = w - 5 - (now-p.time) / windowMs * (w-44);
+    const connect = prev && p.time-prev.time < 500 && Math.abs(p.angle-prev.angle) < 180;
+    path += (connect ? "L" : "M") + x.toFixed(1) + " " + y(p.angle).toFixed(1);
+    end = '<circle cx="'+x+'" cy="'+y(p.angle)+'" r="3.4" fill="#126c69"/>';
+    prev = p;
+  }
+  svg.innerHTML = content + '<path d="'+path+'" fill="none" stroke="#126c69" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' + end;
+}
+function update(s) {
+  if (s.source && (source !== s.source || count !== s.slots || s.seq < lastSeq)) {
+    historyPoints.length = 0;
+    lastAngle = lastSeq = null;
+    source = s.source;
+    count = s.slots;
+    drawBed(count);
+  }
+  const valid = s.status === "tracking" && Number.isFinite(s.angle_deg) && s.angle_deg >= 0 && s.angle_deg < 360;
+  const status = !valid && s.status === "tracking" ? "lost" : s.status;
+  const angle = valid ? s.angle_deg : null;
+  if (valid) lastAngle = angle;
+  else if (lastAngle === null && Number.isFinite(s.angle_deg) && s.angle_deg >= 0 && s.angle_deg < 360) lastAngle = s.angle_deg;
+  const held = !valid && lastAngle !== null;
+  document.body.dataset.source = source;
+  document.body.dataset.status = status;
+  if ($("source").textContent !== sources[source]) $("source").textContent = sources[source] || "No source";
+  const indication = source === "demo" && valid ? "Simulating" : signals[status];
+  if ($("signal").textContent !== indication) $("signal").textContent = indication;
+  $("message").hidden = valid;
+  $("message").textContent = signals[status] + (held ? " · Holding last position" : " · No position");
+  $("legend").textContent = held ? "Last known marker" : "Shell marker";
+  $("angle").textContent = valid ? (Math.round(angle*10)/10 % 360).toFixed(1)+"°" : "—";
+  const speed = valid && Number.isFinite(s.rpm);
+  $("rpm").textContent = speed ? Math.abs(s.rpm).toFixed(1) : "—";
+  $("direction").textContent = !speed ? "—" : s.rpm > 0 ? "↻ CW" : s.rpm < 0 ? "↺ CCW" : "Stopped";
+  $("slot").textContent = valid && Number.isFinite(s.slot) ? s.slot.toFixed(2) : "—";
+  $("count").textContent = count ? count + " slots · " : "";
+  const seconds = s.age_ms >= 1000;
+  $("age").textContent = !Number.isFinite(s.age_ms) ? "—" : seconds ? (s.age_ms/1000).toFixed(1) : Math.round(s.age_ms);
+  $("unit").textContent = seconds ? "s" : "ms";
+  $("reason").textContent = valid ? "Slot 1 is at 0°. Fractional slots show the marker’s position between needles." : s.reason || signals[status];
+  $("meta").textContent = Number.isInteger(s.seq) ? "Frame "+s.seq+(Number.isFinite(s.radius_mm) ? "  ·  Radius "+s.radius_mm+" mm" : "") : "";
+  position();
+  const time = performance.now();
+  if (s.seq !== lastSeq || !valid || historyPoints.at(-1)?.angle === null) historyPoints.push({time,angle});
+  lastSeq = s.seq;
+  while (historyPoints.length && time-historyPoints[0].time > 30000) historyPoints.shift();
+  chart();
+}
+$("angled").onclick = () => view(false);
+$("top").onclick = () => view(true);
+for (const id of ["short","long"]) $(id).onclick = () => {
+  windowMs = id === "short" ? 10000 : 30000;
+  $("short").setAttribute("aria-pressed",id === "short");
+  $("long").setAttribute("aria-pressed",id === "long");
+  chart();
+};
+async function poll() {
+  const abort = new AbortController(), deadline = setTimeout(() => abort.abort(),800);
+  try {
+    const res = await fetch("/state",{cache:"no-store",signal:abort.signal});
+    if (!res.ok) throw Error();
+    const s = await res.json();
+    if (!Object.hasOwn(sources,s.source) || !Object.hasOwn(signals,s.status) ||
+        !Number.isInteger(s.slots) || s.slots < 1 || s.slots > 1024) throw Error();
+    update(s);
+  } catch {
+    update({status:"offline",reason:"State unavailable. Reconnecting to the local server…"});
+  } finally {
+    clearTimeout(deadline);
+    setTimeout(poll,100);
+  }
+}
+view(false);
+new ResizeObserver(chart).observe($("history"));
+if (location.protocol === "file:") {
+  const start = performance.now();
+  let seq = 0;
+  function preview() {
+    const phase = (performance.now()-start) / 1000 * Math.PI / 4;
+    const angle = (120 * Math.sin(phase) + 360) % 360;
+    update({source:"demo",status:"tracking",angle_deg:angle,rpm:5*Math.PI*Math.cos(phase),
+      slot:1+angle*84/360,slots:84,seq:seq++,age_ms:0,radius_mm:60});
+  }
+  preview();
+  setInterval(preview,100);
+} else {
+  poll();
+}
+</script>
+</body>
+</html>

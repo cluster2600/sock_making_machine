@@ -102,17 +102,13 @@ bench, not inputs — the twin sliders only show the arithmetic.
   `clippingRange` (default near ~1 m clips this 0.4 m subject), physical-scale
   light intensities (key 1600 / fill 650), background after attach, and the
   Bigboy render-settings/DomeLight handling. The render adds presentation
-  value only; the verdicts above remain analytic + CAD-checked. (The
-  OpenShell-sandbox Lite path still cannot reach the VM — no route from the
-  Docker netns to the VPN subnet; the standalone `noca-agent` path works.)
-- **NOCA**: NVIDIA's computer-use agent harness is installed locally
-  (CLI v0.0.1, evaluated 2026-12-21 — gateway registered/running, lifecycle
-  stopped, no desktop ever linked). It is not a CAD converter: installing
-  its controller on the shared `DESKTOP-7H2JAM9` would give a sandboxed
-  agent computer/terminal control of a production engineering box, which
-  the Dec-21 evaluation recommends only as a supervised trial on a
-  disposable desktop. Not needed for this twin (the job bundle above runs
-  under the owner's own RDP session); revisit as a separate supervised trial.
+  value only. Clearance and grip estimates still come from geometry and analysis.
+- **NOCA verification, 31 December 2026.** After correcting a Docker route
+  that overlapped the VPN, NOCA v0.0.2 Lite reached the Windows workstation.
+  A separate read-only terminal check reproduced the SHA-256 hashes of all
+  12 renders. All five archived preview files matched distinct originals.
+  The [optical twin](../twin/README.md) tracks the rotating member separately
+  from this three-needle fixture and runs without NOCA.
 
 ## What to 3D print
 

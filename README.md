@@ -31,6 +31,12 @@ These examples adapt [Karen Ramel’s no-wrap method](https://static1.squarespac
 
 The first physical test from the brief — three spare needles, centre needle gripped and lifted by a prototype picker while neighbours stay put — is designed parametrically in [bench/](bench/README.md): FreeCAD source, print-ready STLs (base, needle block, interchangeable pitch combs, gripper, slides, instrumentation mounts), a clearance/grip analysis, and an animated digital twin. All machine dimensions there are assumed placeholders pending measurement of a spare needle.
 
+## Optical twin for a camera and Jetson
+
+Open [the twin viewer](twin/index.html) locally for the synthetic demo. The [setup guide](twin/README.md) covers a tabletop camera test, calibration from a recorded revolution, live tracking and OpenUSD playback. The [Nissen dimension sheet](twin/measurements.md) separates published counts, reported measurements and dimensions still needed from the seller.
+
+[![Illustration of the optical twin with a rotating shell marker](twin/preview.png)](twin/README.md)
+
 ## Prototype status
 
 The simulator visualises needle selections only. It has no machine-control output. The operator handles yarn changes, ribber transfers, rejoining and toe closure. The first proposed test uses three spare needles to check whether the picker can grip and release the centre shank without disturbing either neighbour or the yarn.

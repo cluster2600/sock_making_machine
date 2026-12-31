@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "width_mm": 240.0,
+  "height_mm": 180.0,
+  "slots": 84,
+  "rpm_limit": 30.0,
+  "radius_tolerance_mm": 2.0,
+  "radius_mm": 60.00293218331979,
+  "center_x_mm": 119.96249826998098,
+  "center_y_mm": 90.02264075376752,
+  "zero_deg": 314.9793617599686
+}

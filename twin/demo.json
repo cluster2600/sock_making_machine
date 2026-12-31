@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "width_mm": 240,
+  "height_mm": 180,
+  "center_x_mm": 120,
+  "center_y_mm": 90,
+  "radius_mm": 60,
+  "radius_tolerance_mm": 2,
+  "zero_deg": 0,
+  "slots": 84,
+  "rpm_limit": 30
+}
