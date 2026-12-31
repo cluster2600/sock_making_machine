@@ -1,5 +1,7 @@
 # Three-needle test bench — first physical test for the Nissen retrofit
 
+[Download the bench scene, runner and all 12 verified RTX stills](https://github.com/cluster2600/sock_macking_machine/blob/isaac-captures-20261231/captures/Nissen-Bench-RTX.zip)
+
 Implements the first prototype proposed in `../Nissen.pdf` §05 (and the
 selector row of §04): *three spare cylinder needles in a fixture reproducing
 slot spacing and retaining spring; centre needle gripped and lifted under

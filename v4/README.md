@@ -4,6 +4,8 @@
 
 [One-machine cost](cost.md) · [Editable bill of materials](Nissen-V4-BOM.xlsx) · [Priced parts CSV](Nissen-V4-BOM.csv)
 
+[Lower-cost drive design](economy/README.md) · [Compare costs in Excel](economy/Nissen-V4-Economy.xlsx) · [Original render inputs and 935 captures](https://github.com/cluster2600/sock_macking_machine/tree/isaac-captures-20261231/captures/v4)
+
 [![A folding ring holds corresponding red toe loops under the linking head](preview.jpg)](Nissen-V4.mp4)
 
 **One complete cycle works in the model.** Start with both yarns threaded, tails clamped, empty beds, the machine indexed and the linker prepared. The programme finishes when the simulated bin sensor confirms discharge. It never asks a person to move a loop. A failed confirmation stops that job. Loading cones, threading, maintenance, fault recovery and starting the next sock are outside this demonstration.
