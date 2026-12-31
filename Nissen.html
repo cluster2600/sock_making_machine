@@ -1,0 +1,374 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gustav Nissen • Heel and toe automation</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#172f40;--paper:#f8f7f2;--red:#bc392c;--turq:#086f70;--muted:#526673;--line:#c7cfce}
+body{margin:0;background:#e8ebe8;color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+section{max-width:1260px;margin:18px auto;padding:26px 32px 22px;background:var(--paper);border:1px solid #d9dedb}
+small,.label,footer,.eyebrow{font:600 12px/1.4 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.09em}
+.eyebrow,footer{display:flex;justify-content:space-between;align-items:center;gap:1em;color:var(--muted)}
+.eyebrow{border-top:3px solid var(--ink);padding-top:10px}.accent{color:var(--red)}
+h1,h2,h3,p{margin:0}h1,h2{font-size:clamp(27px,3.2vw,41px);line-height:1.1;font-weight:650;letter-spacing:-.04em}
+h3{font-size:20px;letter-spacing:-.02em}p{line-height:1.42}p+p{margin-top:9px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 19px}
+section>p{max-width:96ch}
+button,select{font:inherit;font-weight:600;cursor:pointer;color:var(--ink);border:1px solid #acbbb9;border-radius:6px;padding:9px 15px;background:transparent;min-height:42px}
+button:hover,select:hover{background:#e5eeea}
+button:disabled{opacity:.46;cursor:default}button[aria-pressed=true],#play{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d88628;outline-offset:3px}
+.switch{display:flex;gap:5px;align-items:center}.switch button{min-width:88px}
+.deck{display:grid;grid-template-columns:1.04fr 1fr;gap:17px}
+.dark{background:#112d40;color:white;border-radius:8px;overflow:hidden}
+svg{width:100%;display:block;font-family:inherit}
+.stack{display:flex;flex-direction:column;gap:12px}
+.description{padding:16px 18px;background:#e9eeeb;border-radius:8px;flex:1;display:flex;flex-direction:column;justify-content:center}
+#action{font-size:clamp(21px,2.2vw,30px);margin:4px 0 5px;line-height:1.16;letter-spacing:-.03em}
+#caption{font-size:16px;min-height:46px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.track{border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
+.track p{font-size:14px;color:var(--muted);margin-top:4px}
+#insight{font-size:15px;padding:0 3px;line-height:1.4}
+.controls{display:flex;gap:8px;margin:16px 0 11px;align-items:center}
+.controls input{min-width:65px;flex:1;accent-color:var(--red)}#play{min-width:90px}
+#counter{font-variant-numeric:tabular-nums;min-width:68px;text-align:center}
+footer{border-top:1px solid var(--line);margin-top:15px;padding-top:10px;font-size:11px}
+.note{background:#eeede4;border-left:3px solid #c5943f;padding:12px 16px;margin:15px 0 6px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:16px 0 0}
+.cols h3,.duo h3{margin-bottom:6px}.cols p,.duo p{font-size:15px}
+.plate{border:1px solid var(--line);background:#f4f4ed;border-radius:8px;margin:14px 0 0}
+table{border-spacing:0;border-collapse:collapse;width:100%;font-size:15px;margin-top:13px}
+td,th{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:#fff;background:#234457;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+td:first-child{font-weight:600;min-width:125px}a{color:var(--turq);text-underline-offset:3px}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:5px 24px;font-size:14px;margin:12px 0 0}
+.refs a{font-weight:600}.sub{color:var(--muted);font-size:15px}
+.jump{display:flex;gap:6px;flex-wrap:wrap}.jump button{min-height:31px;padding:5px 10px;font-size:13px}
+#printSnapshot{display:none}
+@media screen and (max-width:870px){section{padding:16px;margin:8px 0}.deck,.cols,.refs{grid-template-columns:1fr}.dark{max-height:none}.controls{flex-wrap:wrap}.controls input{order:-1;flex-basis:100%;height:27px}.controls button,.controls select{padding:7px 10px;min-width:0}
+#play{min-width:65px}.eyebrow,footer{font-size:10px}header{flex-wrap:wrap}.plate{overflow:auto}.plate svg{min-width:760px}.scroll{overflow:auto}table{min-width:650px}#caption{min-height:0}.duo{gap:8px}.track{padding:8px}.track p{font-size:13px}}
+@media screen and (max-width:560px){.dark{min-height:0}.description{padding:12px}.deck{gap:9px}.stack{gap:8px}.duo:not(.mini){grid-template-columns:1fr}.track .label{font-size:10px}.switch button{min-width:80px}}
+@page{size:A4 landscape;margin:0}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:white}
+section{width:297mm;height:210mm;max-width:none;break-after:page;margin:0;padding:9mm 11mm 8mm;border:0;position:relative}
+section:last-of-type{break-after:auto}footer{position:absolute;bottom:8mm;left:11mm;right:11mm}
+.controls,.switch,.jump{display:none}#printSnapshot{display:block}h1,h2{font-size:34px}header{margin:12px 0 14px}
+.track p,.cols p,.duo p,td,.refs,#caption{font-size:14px}p{font-size:15px}td,th{padding:8px 10px}
+h3{font-size:18px}.note{margin:12px 0 0;padding:10px 14px}.plate{margin-top:10px}.plate svg{max-height:340px}
+.cols{margin-top:13px}
+section:nth-of-type(n+3) :is(td,p,.refs){font-size:13.1px;line-height:1.32}
+section:nth-of-type(n+3) h3{font-size:16px}
+section:nth-of-type(n+3) :is(th,td){padding:5px 9px}
+section:nth-of-type(n+3)>p{max-width:none}
+.printonly{display:block!important}
+.stack{gap:10px}#action{font-size:25px}#insight{font-size:14px}
+}
+</style></head><body>
+<section id="lab">
+<div class="eyebrow"><span>Gustav Nissen &nbsp; / &nbsp; 84 + 42</span><span class="accent">Concept 01 &nbsp; • &nbsp; No hardware control</span></div>
+<header><h1>Shaping the heel and toe</h1><div class="switch" role="group" aria-label="Pocket"><button id="heel" aria-pressed="true">Heel</button><button id="toe" aria-pressed="false">Toe</button></div><small id="printSnapshot">Heel · first return</small></header>
+<div class="deck"><div class="dark"><svg id="dial" viewBox="0 0 560 456" role="img" aria-label="84 cylinder positions viewed from above. The rear half is held. The active interval on the front shrinks and grows."></svg></div>
+<div class="stack"><div class="description" aria-live="polite"><small id="state" class="accent"></small><h3 id="action"></h3><p id="caption"></p></div>
+<div class="duo mini"><div class="track"><div class="label">Needle movement</div>
+<svg id="closeup" viewBox="0 0 240 143" role="img" aria-label="Schematic section of the picker moving a needle between working and held levels"></svg><p id="toolnote"></p></div>
+<div class="track"><div class="label">Short-row width</div><svg id="chart" viewBox="0 0 240 143" role="img" aria-label="Width by selection, from wide to narrow and back"></svg><p id="widthnote"></p></div></div>
+<p id="insight"></p></div></div>
+<div class="controls" aria-label="Selection playback"><button id="play">Play</button><button id="prev" aria-label="Previous selection">←</button><button id="next" aria-label="Next selection">→</button>
+<input type="range" id="scrub" min="0" value="0" aria-label="Selection number"><strong id="counter"></strong><select aria-label="Playback speed" id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="3">3×</option></select></div>
+<div class="jump"><button id="reset">Set-up</button><button id="narrow">Narrowest</button><button id="turn">First return</button><button id="finish">Hand back</button></div>
+<div class="note"><p><b>Reading the view.</b> Numbers 1–42 run left to right around the front. The back 42 positions hold their loops. A raised needle keeps its stitch while its neighbours knit. The extra rows at the centre make the fabric bulge into a pocket.</p></div>
+<div class="printonly" style="display:none;margin-top:16px"><p><b>Shown at the first heel return.</b> The picker lowers slot 29 to add it to the 14 centre needles. The tool must withdraw before the carrier traverses the knitting arc. In the interactive file, select <b>Toe → First return</b> to see the two-pick variation.</p></div><footer><span>01 / 05 &nbsp; • &nbsp; Position logic only</span><span>Angles and timing are schematic</span></footer>
+</section>
+<section><div class="eyebrow"><span>02 &nbsp; / &nbsp; Mechanical layout</span><span>Bench-mounted · reversible</span></div>
+<header><h2>One travelling picker serves both edges</h2></header>
+<p>Keep the original needle cylinder, cams and crank gearing. Mount a removable front arc on the bench, concentric with the cylinder. One carriage travels along it, reaches inward and moves one needle vertically while the knitting mechanism is stationary.</p>
+<div class="plate">
+<svg viewBox="0 0 1080 338" role="img" aria-label="Concept assembly of the hand knitter with a travelling selector ahead of the needle rim, yarn feed to rear, servo replacing crank at right and a suspended weight below">
+<defs>
+<linearGradient id="metal"><stop stop-color="#293e4b"/><stop offset=".39" stop-color="#526e78"/><stop offset=".8" stop-color="#2d4754"/><stop offset="1" stop-color="#1e3341"/></linearGradient>
+<linearGradient id="fabric"><stop stop-color="#395a77"/><stop offset=".5" stop-color="#7194ad"/><stop offset="1" stop-color="#334d69"/></linearGradient>
+<pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M0 21V0H21" stroke="#cdd5cd" fill="none" stroke-width=".65"/></pattern>
+<pattern id="ribs" width="8" height="10" patternUnits="userSpaceOnUse"><path d="M1 0V10" stroke="#adc6d6" opacity=".5"/></pattern>
+</defs>
+<path fill="url(#grid)" d="M0 0H1080V338H0Z"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path fill="#e1e5df" d="M202 213l86-52h513l37 52-31 14H201Z"/>
+<path d="M202 213H834V227H202Z" fill="#b6c3be"/>
+<ellipse cx="473" cy="212" rx="132" ry="14" fill="#778985"/>
+<path d="M399 174L418 265Q460 287 518 267L552 174Z" fill="url(#fabric)"/>
+<path d="M399 174L418 265Q460 287 518 267L552 174Z" fill="url(#ribs)"/>
+<path d="M411 237 Q468 263 529 236L517 267Q467 289 418 265Z" fill="#ce4836"/>
+<path d="M420 265Q463 278 515 266M468 273V286" stroke="#1e3645" fill="none" stroke-width="5"/>
+<rect x="448" y="285" width="40" height="26" rx="5" fill="url(#metal)"/>
+<path d="M427 280V321H508V280" fill="none" stroke="#718790" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M583 106V28H470" fill="none" stroke="#36535e" stroke-width="6"/>
+<path d="M621 65L586 25L468 25L492 98" fill="none" stroke="#c33c2a" stroke-width="2"/>
+<path fill="#879897" d="M589 116L632 65L651 116Z"/><path fill="#ce4836" d="M605 113L619 67H634L649 113Z"/>
+<ellipse cx="474" cy="179" rx="139" ry="32" fill="#1a303e"/>
+<path d="M352 107V173C352 213 596 213 596 173V107" fill="url(#metal)"/>
+<path d="M354 148C355 188 593 188 594 148" fill="none" stroke="#cba45b" stroke-width="5"/>
+<ellipse cx="474" cy="105" rx="122" ry="31" fill="#8b9ba1" stroke="#243c4a" stroke-width="2"/>
+<ellipse cx="474" cy="105" rx="104" ry="24" fill="#183342"/>
+<g id="metalNeedles"></g>
+<path d="M475 92L515 95" stroke="#c33c2a" stroke-width="3"/><rect x="492" y="77" width="18" height="11" rx="2" fill="#ca4b38"/>
+<path d="M583 177L614 183" stroke="#374f57" stroke-width="23"/>
+<ellipse cx="616" cy="179" rx="17" ry="25" fill="#738a90" stroke="#344854" stroke-width="6"/>
+<path d="M617 179H695" stroke="#55717c" stroke-width="10"/>
+<rect x="640" y="163" width="28" height="31" rx="4" fill="#bf8e43"/>
+<path d="M690 147H761L785 158V208H690Z" fill="#264a54"/>
+<path d="M690 147L711 137H772L785 158H713Z" fill="#6f9994"/>
+<path d="M717 156V206M730 157V206M743 157V206M756 157V206" stroke="#4c7378" stroke-width="4"/>
+<rect x="606" y="128" width="188" height="85" rx="6" fill="#24958b" fill-opacity=".06" stroke="#257e78" stroke-dasharray="6 4"/>
+<path d="M276 115V205H317M677 115L773 96H810V207H829" stroke="#156b6e" fill="none" stroke-width="11"/>
+<path d="M274 107C274 226 674 226 674 107" stroke="#0e5f62" fill="none" stroke-width="16"/>
+<path d="M274 104C274 223 674 223 674 104" stroke="#75beb2" fill="none" stroke-width="4"/>
+<path d="M333 176L360 187L382 158L352 148Z" fill="#1f9185" stroke="#174d54" stroke-width="2"/>
+<path d="M355 165V72L374 57V149Z" fill="#256869"/>
+<path d="M347 165V67H361V165" fill="#67b2a3"/>
+<path d="M352 75L396 59" stroke="#205e66" stroke-width="11"/>
+<path d="M396 59V109" stroke="#d49c43" stroke-width="7"/><circle cx="396" cy="109" r="6" fill="#eebb61"/>
+<path d="M317 157V83M311 91L317 82L323 91M311 148L317 158L323 148M383 50L422 35M412 33L423 35L418 45M394 52L383 50L388 42" stroke="#086f70" stroke-width="2" fill="none"/>
+<path d="M277 149Q289 169 315 180 M306 180L315 180L312 171" fill="none" stroke="#086f70" stroke-width="2"/>
+</g>
+<g stroke="#55707e" stroke-width="1.4" fill="none"><path d="M189 38H326L358 69M185 102H230L276 124M205 261H318L350 175M463 298H350"/>
+<path d="M865 33H724L587 27M864 76H724L581 119M862 168H788M859 257H659L620 191"/></g>
+<g font-size="16" font-weight="650" fill="#173348"><text x="18" y="35">R + Z  •  slide &amp; lift</text><text x="18" y="100">θ  •  curved guide</text><text x="18" y="258">Travelling carriage</text><text x="249" y="295">Take-down</text>
+<text x="864" y="30">Original yarn mast</text><text x="864" y="73">Cam housing</text><text x="864" y="165">Servo + guard</text><text x="863" y="254">Crank hub</text></g>
+<g font-size="13" fill="#536872"><text x="18" y="55">Retract above the sweep</text><text x="18" y="120">Align with each slot</text><text x="18" y="279">Index only when clear</text><text x="864" y="50">Red yarn shown</text><text x="864" y="93">Measure output phase</text><text x="864" y="185">Torque-limited drive</text><text x="863" y="274">Remove the handle</text><text x="859" y="322">Concept • no scale</text></g>
+</svg></div>
+<div class="cols">
+<div><h3>01 &nbsp; Drive and position</h3><p>A bench bracket reacts motor torque. A removable hub, torque limiter and flexible coupling turn the original input. Read the moving cam relative to the cylinder with an output encoder and index. Characterise backlash in both directions.</p></div>
+<div><h3>02 &nbsp; Needle selection</h3><p>Use a spring-compliant, force-sensed tip on a vertical slide. Test slim jaws on an exposed shank only if the measured gap permits. Verify access above the outer shell. If no safe grip exists, stop and retain manual picking.</p></div>
+<div><h3>03 &nbsp; Tension and vision</h3><p>Retain the take-up spring and adjustable heel weights. Catch falling weights below. Use a yarn-motion sensor and a side-lit camera to flag closed latches, dropped loops and movement of adjacent needles. Keep operator review.</p></div>
+</div>
+<div class="note"><p><b>Load paths.</b> The drive and rail react through independent bench mounts. The original base carries the cylinder reaction. Support the arc clear of the drive shaft, yarn mast and take-down opening. Check deflection at the tip under load.</p></div><footer><span>02 / 05 &nbsp; • &nbsp; Guarding partly omitted for clarity</span><span>Ribber removed during shaping</span></footer></section>
+<section><div class="eyebrow"><span>03 &nbsp; / &nbsp; Motion sequence</span><span class="accent">Illustrative recipe · validate by hand</span></div>
+<header><h2>Stop, select, withdraw, then knit</h2></header>
+<div class="duo"><div><h3>Heel · keep the instep loops</h3><p>Transfer the heel side to cylinder needles. Secure the ribber stitches on the instep, remove the ribber and hold the rear half clear. Change to red by hand, secure the ends and check the spring and heel forks.</p></div>
+<div><h3>Toe · prepare for grafting</h3><p>After the blue foot, move all rib stitches to the cylinder, remove the ribber and knit a plain transition round. Hold the top half, change to red and confirm the first working edge. Recheck take-down before reversing.</p></div></div>
+<div class="scroll"><table><thead><tr><th>Selection event</th><th>Heel pocket</th><th>Toe pocket</th><th>What the controller must confirm</th></tr></thead><tbody>
+<tr><td>Set-up</td><td>1–42 in work</td><td>1–42 in work</td><td>Match the physical marks to the diagram. The last knitted edge is on the right for this example.</td></tr>
+<tr><td>Narrow</td><td>Hold 42, 1, 41, 2 … 29, 14.<br>14 remain in work, 15–28.</td><td>Hold 42, 1, 41, 2 … 30, 13.<br>16 remain in work, 14–29.</td><td>Lift one edge before each traverse. The first pass knits towards the left. Alternate direction. Keep each parked loop on its needle.</td></tr>
+<tr><td>First return</td><td>Return 29. Knit left.<br>Return 14. Knit right.</td><td>Return 13 and 30 at the same stop. Knit left. Return 12. Knit right.</td><td>Check each latch is open, yarn is correctly placed below the latch and the neighbours stayed put. Retract between picks.</td></tr>
+<tr><td>Widen</td><td>Continue 30, 13, 31, 12 … 41, 2. Finish at 2–41.</td><td>Continue 31, 11, 32, 10 … 41, 1. Finish at 1–41.</td><td>The final selection hands control back before any exit motion. Observe the actual partial turn, yarn side and corner catch manually.</td></tr>
+<tr><td>Rejoin</td><td>Restore edge and instep loops, re-time the ribber and return to blue. Inspect both corners.</td><td>Restore slot 42 and rear loops. Finish the exit by hand. Leave a tail, knit waste yarn, then graft the live toe stitches.</td><td>Inspect both sides after washing. Check the first and last stitch of every short row, ankle gaps, toe seam and size.</td></tr>
+</tbody></table></div>
+<div class="note"><p><b>How to interpret the counts.</b> This trial adapts Karen Ramel’s no-wrap method to a normal half-cylinder start and a 14-needle heel centre. Her deep-heel example uses a wider start. The model counts selection events, including the handoff. It does not prescribe cam angles, complete revolutions or production row counts.</p></div>
+<div class="cols">
+<div><h3>Stop and lock</h3><p>At the calibrated dwell, verify standstill and inhibit the crank. Confirm that the carrier, cams and yarn leave the intended slot clear.</p></div>
+<div><h3>Pick and prove</h3><p>Index the withdrawn picker. Reach, engage, shift to the measured height, release and retract. Verify position, grip force, loop and adjacent needles.</p></div>
+<div><h3>Knit one pass</h3><p>Require independent clearance confirmation before enabling the crank. Follow the proven path to the next dwell. Stop on lost phase, yarn fault or excess torque.</p></div></div>
+<footer><span>03 / 05 &nbsp; • &nbsp; One head, sequential picks</span><span>Shaping and closing are separate operations</span></footer></section>
+<section><div class="eyebrow"><span>04 &nbsp; / &nbsp; Physical qualification</span><span class="accent">No dimensions released for fabrication</span></div>
+<header><h2>What to measure on the actual Nissen</h2></header>
+<p>The photographs support an 84-slot cylinder with a 42-slot ribber. A stationary cylinder and rotating cam housing are a working assumption. Mark the base, cylinder, cam shell, ribber dial and carrier, then film a hand turn in each direction to confirm their relative motion.</p>
+<div class="scroll"><table><thead><tr><th>Interface</th><th>Record before ordering hardware</th><th>Acceptance test</th></tr></thead><tbody>
+<tr><td>Bench and drive</td><td>Bench thickness, base mounting faces, crank axis, removable shaft profile, retention, gearing and torque versus phase under yarn load.</td><td>Preserve alignment and original bearings. Measure peak and continuous loads, backlash and coast distance. Make sure the hub cannot slip.</td></tr>
+<tr><td>Selector</td><td>Use the cylinder axis, rim plane and marked slot 1 as datums. Record shank gaps, exposed length, hold and work heights, lift force and allowable contact.</td><td>Prove lift and return on a spare needle in a fixture. Confirm clearance on the full path with neighbouring needles raised and lowered.</td></tr>
+<tr><td>Moving envelope</td><td>Map the carrier, mast, yarn, original crank gear, adjustment screws, support arms, weights and parked needles through both directions.</td><td>Check every proposed stop, including both toe picks. Make the arc removable for ribber operations. Verify tool withdrawal with an independent sensor.</td></tr>
+<tr><td>Fabric and yarn</td><td>Record stitch repeat, row gauge, relaxed dimensions, yarn, spring and weight settings and actual reversal and rejoin positions.</td><td>Hand-knit a reference. Compare ten consecutive machine-assisted samples after washing. Reject dropped loops, missed edges or drift from agreed dimensions.</td></tr>
+</tbody></table></div>
+<div class="note"><p><b>First clearance check.</b> The nominal slot pitch is 360° / 84 = 4.286°. At contact radius R the chord is 2R sin(π/84). Measure the minimum actual pitch. It must exceed half the sum of the tool and neighbour widths plus positioning error and a clearance margin. Also prove target engagement and three-dimensional clearance under load.</p></div>
+<div class="duo" style="margin-top:15px"><div><h3>Safety architecture</h3><p>Use interlocked guarding, a safety-rated stop system and manual reset with a separate start. Isolate power and secure suspended loads for hand work. Validate stopping and trapped-needle recovery with a machinery safety specialist. AI has no safety authority.</p></div>
+<div><h3>First prototype</h3><p>Start with a hand-driven instrumented head. Log crank phase, yarn tension and needle motion. Test the selector separately, then a supervised single pass behind guards. Any disagreement latches a fault. No blind retry or automatic restart.</p></div></div>
+<div class="refs">
+<div><a href="https://www.kleinanzeigen.de/s-anzeige/original-schnellstricker-sockenstrickmaschine-gustav-nissen/3570806754-282-2787">Nissen listing</a> · <a href="https://img.kleinanzeigen.de/api/v1/prod-ads/images/69/6997f2fa-33de-48c7-a82e-b219b9af147a?rule=%24_57.AUTO">original manual, pp. 4–5</a> · <a href="https://www.csmlove.com/csm-csmcams">cam photos</a></div>
+<div><a href="https://static1.squarespace.com/static/5d0ae9db8fa74b00019361f0/t/6208abd8ab210a0d49fa7002/1644735458518/csm_cdrhhsocks.pdf#page=4">Ramel, no-wrap sequence</a> · <a href="https://www.crazymokes.com/wp-content/uploads/2019/10/ACS.foot_.row_.sizing.worksheet.pdf#page=3">Sanders, needle counts</a></div>
+<div><a href="https://www.angoravalley.com/sockmachines/manuals/WorkingFINAL%20Operating%20Verdun_Semi_Automatic%20Rev%202.pdf#page=5">Verdun lifters</a> · mechanical precedent on a different machine</div>
+<div><a href="https://www.suva.ch/download/dokument/aendern-von-gebrauchten-maschinen--CE05-2.D">Suva CE05-2</a> · safety review of machinery modifications</div>
+</div>
+<footer><span>04 / 05 &nbsp; • &nbsp; Physical measurements pending</span><span>30 Dec 2026 &nbsp; / &nbsp; Feasibility study</span></footer></section>
+<section><div class="eyebrow"><span>05 &nbsp; / &nbsp; Picker development</span><span class="accent">Proposed bench test · unmeasured</span></div>
+<header><h2>Prove a single pick before driving the machine</h2></header>
+<p>Use three spare cylinder needles in a fixture that reproduces the measured slot spacing and retaining spring. Fit the centre needle with a live test loop. Try the stroke under yarn tension at both edges and with both neighbours alternately raised and lowered.</p>
+<div class="plate">
+<svg viewBox="0 0 1080 228" role="img" aria-label="Enlarged gripper design. Parallel jaws approach radially, close on the two sides of the centre shank and lift it on a force-monitored vertical slide.">
+<path fill="url(#grid)" d="M0 0H1080V228H0Z"/><path d="M535 10V218" stroke="#b7c2bc"/>
+<g font-size="14" font-weight="650" fill="#173348">
+<text x="18" y="25">A   /   PLAN AT CONTACT HEIGHT</text><text x="555" y="25">B   /   VERTICAL SECTION</text>
+</g>
+<g fill="#d7deda"><rect x="70" y="68" width="399" height="30" rx="4"/><rect x="645" y="170" width="139" height="40" rx="4"/></g>
+<g fill="#314f5e"><rect x="125" y="78" width="18" height="45" rx="2"/><rect x="391" y="78" width="18" height="45" rx="2"/></g>
+<rect x="258" y="78" width="18" height="45" rx="2" fill="#b8442f"/>
+<g stroke="#14716c" stroke-width="16" stroke-linejoin="round" fill="none"><path d="M241 94V136L217 156V181 M293 94V136L317 156V181"/></g>
+<g fill="#d39734"><rect x="248" y="97" width="10" height="24"/><rect x="276" y="97" width="10" height="24"/></g>
+<g fill="#1a505b"><rect x="187" y="174" width="162" height="38" rx="5"/><rect x="928" y="51" width="40" height="141" rx="4"/></g>
+<g stroke="#526775" stroke-width="1.3" fill="none">
+<path d="M134 72V44M267 72V44M134 53H267M143 48L134 53L143 58 M258 48L267 53L258 58 M331 46L274 84 M410 149L286 113"/>
+<path d="M717 46V204" stroke="#b8442f" stroke-width="7"/><path d="M717 46q-4 -16 -13 -6t-2 17M717 80l-20 -17" stroke="#b8442f" stroke-width="5"/>
+<path d="M853 49V68L866 95 M644 128H704M691 65H643M899 205V160"/>
+</g>
+<path d="M722 119H799" stroke="#12776e" stroke-width="16"/><rect x="720" y="107" width="18" height="24" fill="#d39734"/>
+<rect x="797" y="91" width="44" height="56" rx="4" fill="#435e69"/>
+<path d="M840 119h13l6 -13 11 26 10 -26 6 13h13" stroke="#af7e31" stroke-width="3" fill="none"/>
+<rect x="898" y="87" width="59" height="65" rx="4" fill="#187e75"/>
+<g stroke="#0d716d" fill="none" stroke-width="2" stroke-linecap="round">
+<path d="M180 112H224M215 106L224 112L215 118M353 112H308 M317 106L308 112L317 118M150 209V151M144 159L150 151L156 159M994 56V182 M988 64L994 56L1000 64M988 174L994 182L1000 174"/>
+</g>
+<g font-size="14" fill="#294656"><text x="157" y="47">Actual pitch</text><text x="337" y="49">Target shank</text>
+<text x="381" y="165">Soft pads</text><text x="43" y="187">Reach inward</text>
+<text x="267" y="198" fill="white" text-anchor="middle">Parallel gripper</text>
+<text x="555" y="60">Avoid hook</text><text x="555" y="77">and latch</text><text x="555" y="123">Contact</text><text x="555" y="141">zone?</text>
+<text x="802" y="44">Axial compliance</text><text x="829" y="219">Slide carriage</text>
+<text x="1005" y="122">Lift</text><text x="819" y="124" fill="white" text-anchor="middle">Fz</text>
+<text x="576" y="200">Rim</text><text x="726" y="193">Slot</text></g></svg></div>
+<div class="cols"><div><h3>Grip force</h3><p>Measure peak axial resistance Fz and the lowest pad friction μ on a lubricated spare shank. For two equal pads with normal force N each, ideal static grip is 2μN. Require margin above Fz and below the measured damage limit. Reject slip, marking and bending.</p></div>
+<div><h3>Alignment and travel</h3><p>Use a driven curved carriage with position feedback, a radial slide and a guided vertical slide with compliance and an axial load cell. Add a jaw position sensor. Keep the jaw body outside the needle line. The narrow fingers alone enter the gap.</p></div>
+<div><h3>Drive sizing</h3><p>Measure loaded torque at the input over full cycles. Check peak torque including reversals and sustained RMS torque separately. Select the servo, reduction and torque limiter only after establishing the safe load of the antique mechanism.</p></div></div>
+<div class="note"><p><b>First decision.</b> Can both jaws approach and release a straight portion of shank in both needle states without crossing yarn, touching the loop, latch or hook, or loading a neighbour? If either state fails, reject this tip. Record the operator’s actual needle tool and contact path before redesigning.</p></div>
+<div class="duo" style="margin-top:15px"><div><h3>Control hardware</h3><p>Use one motion controller for the crank servo, the arc carriage, radial reach, vertical lift and gripper. The encoder measures the output after the torque limiter. The camera reports a suspected defect to the controller for a pause and inspection.</p></div><div><h3>Independent protection</h3><p>Route guard and emergency stop signals to a separate safety controller. Validate the stop response on every axis, including loss of power with a needle captured. Require an operator to clear the fault and check indexing before restarting.</p></div></div>
+<footer><span>05 / 05 &nbsp; • &nbsp; Schematic contact geometry</span><span>Both grip and release need physical proof</span></footer></section>
+<script>
+const $=id=>document.getElementById(id)
+const n2=n=>String(n).padStart(2,'0')
+const clamp=x=>Math.max(0,Math.min(1,x))
+function sequence(toe){
+  const events=[{lo:1,hi:42,picks:[],kind:'Set-up'}]
+  let lo=1,hi=42
+  function add(kind,...picks){events.push({lo,hi,picks,kind})}
+  while(hi-lo+1>(toe?16:14)){
+    const r=hi--; add('Narrow',r)
+    const l=lo++; add('Narrow',l)
+  }
+  if(toe) add('Widen',--lo,++hi)
+  while(hi<41 || lo>(toe?1:2)){
+    if(events.length%2) add('Widen',++hi)
+    else add('Widen',--lo)
+  }
+  return events
+}
+const recipes={heel:sequence(false),toe:sequence(true)}
+function verify(test,label){if(!test) throw Error(label)}
+for(const [name,list] of Object.entries(recipes)){
+  const toe=name==='toe', mid=toe?26:28
+  verify(list.length===(toe?51:55),'selection count')
+  verify(list[mid].hi-list[mid].lo+1===(toe?16:14),'turn width')
+  verify(list[mid+1].picks.join()===(toe?'13,30':'29'),'first return')
+  verify(list.at(-1).lo===(toe?1:2)&&list.at(-1).hi===41,'handoff')
+  const working=new Set(Array.from({length:42},(_,i)=>i+1))
+  for(const row of list){
+    for(const i of row.picks){
+      verify(i>=1 && i<=42 && working.has(i)===(row.kind==='Narrow'),'bad target')
+      if(row.kind==='Narrow')working.delete(i); else working.add(i)
+    }
+    verify(working.size===row.hi-row.lo+1&&Math.min(...working)===row.lo&&Math.max(...working)===row.hi,'gap')
+  }
+}
+let mode='heel', index=0, playing=false, fraction=1, last=0
+const lines=(x,y,t,size=13,fill='#b6cdd7',pos='middle',wt=550)=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" text-anchor="'+pos+'" font-size="'+size+'" font-weight="'+wt+'">'+t+'</text>'
+const ring=(r,col,w)=>'<circle r="'+r+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"/>'
+const rotation=(a,html)=>'<g transform="rotate('+a+')">'+html+'</g>'
+const angle=i=>180-(i-.5)*360/84
+const rect=(x,y,w,h,color,round=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'" rx="'+round+'"/>'
+const path=(d,c,w=2)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'
+function needleArt(){
+  let parts=''
+  for(let i=0;i<42;i++){
+    let a=(i+.5)*Math.PI/42,x=474-103*Math.cos(a),y=105+25*Math.sin(a)
+    parts+=path('M'+x+' '+y+'v-27q0 -5 2 -3v3','#283f4b',2.4)+path('M'+x+' '+y+'v-26','#c6d0cb',1)
+  }
+  $('metalNeedles').innerHTML=parts
+}
+function render(){
+  const toe=mode==='toe',list=recipes[mode],row=list[index],before=list[Math.max(0,index-1)],end=list.length-1
+  const {picks,lo,hi,kind}=row,up=kind==='Narrow',exit=index===end,first=index===(toe?27:29)
+  const t=fraction,work=clamp(t/.57)*picks.length, k=Math.min(picks.length-1,Math.floor(work)),slot=picks[k],q=work-k
+  const reach=clamp((q-.36)/.12)*clamp((.84-q)/.13),lift=clamp((q-.48)/.23)
+  const done=work>=picks.length, pass=exit||!index?0:clamp((t-.61)/.37)
+  const dir=index%2?'left':'right',part=toe?'Toe':'Heel'
+  const w=hi-lo+1, edge=slot<=21?'left':'right'
+  const near=first&&toe?'Return 13 and 30':(up?'Lift ':'Return ')+picks[0]+' on the '+edge
+  let a=0,g='<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#305061"/></pattern></defs>'+rect(0,0,560,456,'url(#dots)')
+  g+=lines(20,27,'TOP VIEW',12,'#a9c6cf','start')+lines(540,27,'84 SLOTS',12,'#a9c6cf','end')
+  g+=lines(20,48,part.toUpperCase()+'  /  '+n2(index),13,'#faf3e2','start')+lines(540,48,'REAR  43–84',12,'#a9c6cf','end')
+  g+='<g transform="translate(280 209)">'+ring(145,'#254657',36)+ring(123,'#839da7',1)+ring(166,'#658797',1)
+  g+=path('M-185 0A185 185 0 0 0 185 0','#327777',9)+path('M-185 0A185 185 0 0 0 185 0','#63c7b6',1)
+  for(let i=1;i<=84;i++){
+    const j=picks.indexOf(i), changed=j>=0
+    const inwork=changed&&work<j+.62?i>=before.lo&&i<=before.hi:i>=lo&&i<=hi
+    if(inwork)a++
+    const color=changed?'#ffc45d':inwork?'#f16d51':i<=42?'#91b6ca':'#678293'
+    let slotShape=rect(inwork?128:141,-3.2,inwork?30:19,6.4,color)
+    if(changed)slotShape+=rect(124,-5,4,10,'#ffe7b9')
+    g+=rotation(angle(i),slotShape)
+  }
+  if(slot){
+    const previous=picks[k-1]??before.picks.at(-1)??42
+    const toolAngle=angle(previous)+(angle(slot)-angle(previous))*clamp(q/.26)
+    g+=rotation(toolAngle,rect(178,-11,17,22,'#73d4bd')+rect(177-reach*24,-3,6+reach*24,6,'#fff2c9')+rect(182,-6,8,12,'#214353'))
+  }
+  const cam=-90+(index%2?1:-1)*360*pass
+  g+=rotation(cam,rect(158,-12,16,24,'#f2ede2',3)+rect(161,-7,8,14,'#223e4a'))
+  g+=lines(-205,5,'1',16,'white')+lines(208,5,'42',16,'white')
+  g+=lines(0,-69,'REAR HELD',11)+lines(0,-12,a,54,'#fff9e9','middle',650)+lines(0,11,'FRONT IN WORK',12)
+  g+=lines(0,51,!index?'Ready to select':!done?(up?'Lift ':'Lower ')+slot:exit?'Manual exit':pass===0?'Verify clear':dir==='left'?'←   Knit left':'Knit right   →',19,'#ffcb76')
+  g+=lines(0,75,!index?'Crank stopped':!done?'Crank stopped':exit?'No exit path assumed':'Picker withdrawn',12)
+  g+='</g>'+lines(280,409,'FRONT  /  1–42',11,'#a3bcc9')
+  for(const [x,c,label] of [[18,'#f16d51','Work'],[115,'#91b6ca','Hold'],[207,'#ffc45d','Target'],[318,'#73d4bd','Picker'],[427,'#f2ede2','Carrier']])g+=rect(x,428,10,10,c)+lines(x+16,438,label,13,'#e0eeee','start')
+  $('dial').innerHTML=g
+  let chart=''
+  for(const [i,item] of list.entries()){
+    const y=13+i*116/end
+    chart+=rect(15+5*(item.lo-1),y,5*(item.hi-item.lo+1),i===index?3.2:1.65,i===index?'#ba570b':i<index?'#bf4938':'#b6c7cb',.4)
+  }
+  chart+=path('M6 '+(14+116*index/end)+'h228','#9b4716',1.35)
+  $('chart').innerHTML=chart
+  let detail='',z=slot?(up?lift:1-lift):0
+  const y=57-36*z, dx=slot?(1-reach)*41:52
+  const tip=slot?y-(y-3)*(1-clamp((q-.26)/.10)*clamp((1-q)/.16)):3
+  detail+=rect(28,102,184,26,'#d9e0db')+rect(37,110,161,7,'#afbfbf')
+  detail+=path('M55 21h40 M55 57h40','#a2b9b7',1)
+  {const x=101,yy=y
+    detail+=path('M'+x+' 126V'+yy+'q0 -10 -6 -7q-4 2 -2 8','#943d2d',3.8)
+    detail+=path('M'+x+' '+(yy+13)+'l-9 -8','#4a6673',2.6)
+  }
+  detail+=path('M208 27V88m-5 -55l5 -6 5 6M203 82l5 6 5 -6','#0a7874',1.5)
+  detail+=lines(220,61,'Z',13,'#0a7874')+lines(33,24,'Hold',11,'#546978')+lines(27,61,'Work',11,'#546978')
+  detail+=rect(112+dx,tip+17,28,16,'#176a68')+rect(99+dx,tip+20,15,10,'#ce8a27')
+  detail+=lines(34,94,'R →',12,'#066968')
+  detail+=lines(119,141,slot?'Slot '+slot+'  •  schematic':'Side view',11,'#324f5e')
+  $('closeup').innerHTML=detail
+  $('state').textContent=part+'   /   '+kind+'   •   '+n2(index)+' of '+end
+  $('action').textContent=index?near:'Prepare the front half'
+  $('caption').textContent=!index?(toe?'Transfer all ribs, knit a plain round and hold the rear half.':'Park instep loops, clear the ribber and check the heel weights.'):exit?'Stop after selection. The operator must establish the exit motion and restore the remaining loops.':first&&toe?'Make two picks at one stop. Verify each, withdraw, then knit left.':(up?'Keep the loop on the raised needle. ':'Check the open latch and yarn path. ')+'Withdraw the picker, then knit '+dir+'.'
+  $('toolnote').textContent=!index?'Slide retracted. Carrier at rest.':up?'Lift to hold the stitch.':'Lower to resume knitting.'
+  $('widthnote').textContent='Target '+lo+'–'+hi+'  ·  '+w+' in work'
+  $('insight').innerHTML=toe?'<b>Toe.</b> Leave 16 at the turn. Return both edges once, then alternate. Slot 42 stays held for the handoff. Graft the seam separately.':'<b>Heel.</b> Leave 14 at the turn. Return one per pass. Hold slots 1 and 42 for the corner join, then restore the ribbed instep.'
+  $('counter').textContent=n2(index)+' / '+end
+  $('scrub').max=end;$('scrub').value=index
+  $('prev').disabled=index===0;$('next').disabled=exit
+  for(const m in recipes) $(m).setAttribute('aria-pressed',String(m===mode))
+}
+
+function pause(){playing=false;$('play').textContent='Play'}
+function show(type,i,t=1){pause();mode=type;index=i;fraction=t;render()}
+function frame(now){
+  if(!playing)return
+  fraction+=Math.min(now-last,150)*Number($('speed').value)/1450
+  last=now
+  if(fraction>=1){
+    if(index===recipes[mode].length-1){fraction=1;pause()}
+    else{index++;fraction=0}
+  }
+  render()
+  if(playing)requestAnimationFrame(frame)
+}
+$('play').onclick=()=>{
+  if(playing){pause();return}
+  if(index===0||index===recipes[mode].length-1)show(mode,1,0)
+  if(fraction===1)fraction=0
+  playing=true;last=performance.now();$('play').textContent='Pause'
+  requestAnimationFrame(frame)
+}
+for(const m in recipes)$(m).onclick=()=>show(m,0)
+$('scrub').oninput=e=>show(mode,Number(e.target.value))
+$('prev').onclick=()=>show(mode,index-1)
+$('next').onclick=()=>show(mode,index+1)
+$('reset').onclick=()=>show(mode,0)
+$('narrow').onclick=()=>show(mode,mode==='toe'?26:28)
+$('turn').onclick=()=>show(mode,mode==='toe'?27:29)
+$('finish').onclick=()=>show(mode,recipes[mode].length-1)
+let resume
+window.onbeforeprint=()=>{resume=[mode,index,fraction];show('heel',29,.37)}
+window.onafterprint=()=>{if(resume)show(...resume)}
+needleArt()
+render()
+</script></body></html>

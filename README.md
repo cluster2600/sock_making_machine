@@ -1,0 +1,47 @@
+# Gustav Nissen sock machine retrofit
+
+A reversible robotic conversion concept for an antique circular sock knitter with an 84-slot cylinder and a 42-slot ribber. A single picker travels between the two edges of a knitted pocket. A separate servo would drive the original crank.
+
+[Interactive simulator](Nissen.html) · [38-second demonstration](Nissen.mp4) · [Five-page engineering brief](Nissen.pdf)
+
+![A bench-mounted curved rail carries a needle picker around the front of the machine. A servo connects to the crank hub on the right.](Nissen-layout.png)
+
+## Try the simulator
+
+Download [Nissen.html](Nissen.html) and open it locally in a browser. The file includes all its diagrams and code and works offline. Choose **Heel** or **Toe**, press **Play**, or use the arrow buttons to step through each selection. Choose **First return** to see how the two pockets differ.
+
+The reference socks have wide blue-grey ribs over the instep, a smoother sole and contrasting red heels and toes. The photos do not establish the fibre, gauge or stitch repeat.
+
+| Side view | Instep and heel |
+| --- | --- |
+| <img src="reference/sock-1.jpg" alt="Blue-grey ribbed sock with contrasting red heel and toe" width="240"> | <img src="reference/sock-2.jpg" alt="Second view showing the ribbing over the foot and red heel" width="240"> |
+
+## How the pockets form
+
+Holding alternate edge needles out of work lets the centre knit more rows than the edges. With the crank stopped, the picker moves a needle, checks its position and retracts before the next pass. The model numbers the front half from 1 to 42, left to right.
+
+| Example | Narrowest working range | First widening step | Return to operator |
+| --- | --- | --- | --- |
+| Heel | 15–28 (14 needles) | Lower 29, knit left, then lower 14 on the next pass | Leave 1 and 42 held for the corner join |
+| Toe | 14–29 (16 needles) | Lower 13 and 30 at the same stop before knitting left | Leave 42 held for the exit and graft the seam by hand |
+
+These examples adapt [Karen Ramel’s no-wrap method](https://static1.squarespace.com/static/5d0ae9db8fa74b00019361f0/t/6208abd8ab210a0d49fa7002/1644735458518/csm_cdrhhsocks.pdf#page=4) and [Amy Sanders’ needle-count worksheet](https://www.crazymokes.com/wp-content/uploads/2019/10/ACS.foot_.row_.sizing.worksheet.pdf#page=3). The [Verdun Semi-Automatic manual](https://www.angoravalley.com/sockmachines/manuals/WorkingFINAL%20Operating%20Verdun_Semi_Automatic%20Rev%202.pdf#page=5) illustrates a different mechanical approach to needle lifting.
+
+## Prototype status
+
+The simulator visualises needle selections only. It has no machine-control output. The operator handles yarn changes, ribber transfers, rejoining and toe closure. The first proposed test uses three spare needles to check whether the picker can grip and release the centre shank without disturbing either neighbour or the yarn.
+
+The physical Nissen has yet to be measured or tested. The [engineering brief](Nissen.pdf) identifies the required clearance, force, timing and safeguarding checks. The drawings are conceptual and have no fabrication dimensions.
+
+## Check and regenerate the files
+
+From the repository root, use Node.js with Playwright and Chromium. Video rendering also needs FFmpeg with libx264. The scripts write to `build/` and leave the checked-in files intact.
+
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node tools/check.cjs
+node tools/video.cjs
+```
+
+The check covers 530 schematic states, playback controls, mobile width and print layout. It also exports the PDF and layout PNG. The video script renders selected steps of both sequences.
