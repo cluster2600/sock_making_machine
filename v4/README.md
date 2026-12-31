@@ -2,6 +2,8 @@
 
 [Watch the 2 min 25 s film](Nissen-V4.mp4) · [Download the scene](Nissen-V4-USD.zip) · [Motor candidates](actuators.md) · [Loop trace](Nissen-V4.csv) · [Run record](run.json)
 
+[One-machine cost](cost.md) · [Editable bill of materials](Nissen-V4-BOM.xlsx) · [Priced parts CSV](Nissen-V4-BOM.csv)
+
 [![A folding ring holds corresponding red toe loops under the linking head](preview.jpg)](Nissen-V4.mp4)
 
 **One complete cycle works in the model.** Start with both yarns threaded, tails clamped, empty beds, the machine indexed and the linker prepared. The programme finishes when the simulated bin sensor confirms discharge. It never asks a person to move a loop. A failed confirmation stops that job. Loading cones, threading, maintenance, fault recovery and starting the next sock are outside this demonstration.

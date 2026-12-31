@@ -15,7 +15,7 @@
 
 **Do not order a complete set.** The crank candidate alone was listed at US$1,649.90 on the linked ROBOTIS page when checked. An imported mechanism or a complete industrial machine may be a better business decision once actual loads, cycle times and saleable yield are known. No comparison of landed prices has been made.
 
-The travelling picker carriage, dial parking mechanism, yarn cutters and clamps, take-down drive, ring transport, linker needle and looper, and ejection hardware still need measured loads and mechanical designs. There is no complete drive bill of materials. The TTL and RS-485 buses and 11.1, 12 and 24 V ratings are distinct. A Jetson could inspect loops and log results. A real motion controller and independent safety functions would still be required.
+The travelling picker carriage, dial parking mechanism, yarn cutters and clamps, take-down drive, ring transport, linker needle and looper, and ejection hardware still need measured loads and mechanical designs. The [one-machine budget](cost.md) includes provisional allowances for these drives. The TTL and RS-485 buses and 11.1, 12 and 24 V ratings are distinct. A Jetson could inspect loops and log results. A real motion controller and independent safety functions would still be required.
 
 ## Reading the scene correctly
 
