@@ -1,0 +1,42 @@
+{
+  "application": "Isaac Sim 6.3",
+  "renderer": "RTX RayTracedLighting",
+  "gpu": "NVIDIA GeForce RTX 4080",
+  "scope": "Kinematic playback with simulated sensor confirmations",
+  "kit": "110.4.2+production.399290.36ca6bbb.gl",
+  "usd_samples": 1662,
+  "usd_time_codes_per_second": 12,
+  "captures": 935,
+  "render_seconds": 265.48,
+  "rounds": 57,
+  "cast_on": 84,
+  "bed_transfers": 56,
+  "paired_stitches": 42,
+  "discharged": 1,
+  "missing_confirmation_tests": 1136,
+  "picker_stops": 104,
+  "picks": 105,
+  "passes": 102,
+  "film": {
+    "frames": 3470,
+    "rate": 24,
+    "seconds": 144.58333333333334,
+    "chapters": 32,
+    "source_frames_compared": 935
+  },
+  "sha256": {
+    "V4.usdc": "a33a4fc73e399a3e1c724e814435bc75b6fc9f29944def08b87331896ce241e3",
+    "Nissen-V4-USD.zip": "bb2e3774f99fdfba056ebbd42d0b75ebf29812ef5e47e393baaa110fc3a97d33",
+    "Nissen-V4.mp4": "23e08bede1c357c43a1289d447f2804e1b69969daaf5b859d378db3af6016de2",
+    "Nissen-V4.csv": "e72fd2adf307da8823cbbd88165dbc94b9bd96debc0d735c0f3a54cd77fdca97",
+    "returned_capture_archive": "b2d26c9ae96e60d2dca9f4139f8d4e04cebdb1458ce24d38ba49e2526558ed35"
+  },
+  "kit_log": {
+    "errors": 0,
+    "warnings": [
+      "Hydra used smooth normals on an update of the Heel mesh.",
+      "The capture plugin repeatedly acquired the filesystem interface."
+    ]
+  },
+  "wrong_pair_test": "13 + 71 rejected before stitch 13"
+}

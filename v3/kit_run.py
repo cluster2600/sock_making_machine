@@ -14,11 +14,11 @@ import cycle
 
 
 def status(text):
-    print("NissenV3", text, flush=True)
+    print("Nissen", text, flush=True)
     (OUT / "phase.txt").write_text(text)
 
 
-def main():
+def main(scene="V3.usdc", program=cycle, select_views=None):
     from isaacsim import SimulationApp
     app = SimulationApp(dict(headless=True, multi_gpu=False, create_new_stage=False,
                              renderer="RayTracedLighting", width=1120, height=900,
@@ -32,10 +32,10 @@ def main():
         from omni.kit.viewport.utility import get_active_viewport
         from omni.kit.widget.viewport.capture import FileCapture
         from pxr import Usd, UsdUtils
-        status("Loading V3")
+        status("Loading "+scene)
         preview = (HERE / "preview").exists()
         context = omni.usd.get_context()
-        stage = Usd.Stage.Open(str(HERE / "V3.usdc"))
+        stage = Usd.Stage.Open(str(HERE / scene))
         assert stage and not stage.GetCompositionErrors()
         stage.SetEditTarget(stage.GetSessionLayer())
         stage.OverridePrim("/Render/OmniverseGlobalRenderSettings").SetActive(False)
@@ -58,7 +58,7 @@ def main():
         vp.camera_path="/World/Camera"
         timeline = omni.timeline.get_timeline_interface()
         timeline.pause()
-        frames = cycle.run()
+        frames = program.run()
         model=stage.GetPrimAtPath("/World/Cycle")
         assert len(frames)==int(stage.GetEndTimeCode())+1
         assert stage.GetTimeCodesPerSecond()==cycle.FPS
@@ -67,7 +67,9 @@ def main():
             for key in ("chapter","picks","event","passes","cam","rounds","yarn","held","pick","action","tension"):
                 actual = model.GetAttribute("v3:"+key).Get(i)
                 assert (list(actual) if key=="held" else actual)==s[key], (i,key)
-        if preview:
+        if select_views:
+            keep=select_views(model,frames,preview)
+        elif preview:
             keep=[0,60,79,108,166,221,236,262,287,335,483,567,711,731,820,862,928,1132,1322,1390,1444]
         else:
             keep=[]
@@ -124,12 +126,12 @@ def main():
             writer.writerows(trace)
         info["render_seconds"]=round(time.monotonic()-start,2)
         (OUT/"info.json").write_text(json.dumps(info,indent=2))
-        status("V3_CAPTURE_OK")
+        status(Path(scene).stem+"_CAPTURE_OK")
     except Exception:
         import traceback
         traceback.print_exc()
         sys.stderr.flush()
-        status("V3_CAPTURE_FAILED")
+        status(Path(scene).stem+"_CAPTURE_FAILED")
         raise
     finally:
         app.close()

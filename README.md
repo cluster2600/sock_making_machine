@@ -4,7 +4,15 @@ A reversible robotic conversion concept for an antique circular sock knitter wit
 
 [Interactive simulator](Nissen.html) · [38-second demonstration](Nissen.mp4) · [Five-page engineering brief](Nissen.pdf)
 
-## V3 · One sock in Isaac Sim
+## V4 · Automatic cast-on, transfers and toe linking
+
+[Watch V4](v4/Nissen-V4.mp4) · [OpenUSD scene](v4/Nissen-V4-USD.zip) · [How the cycle works](v4/README.md) · [Motor and servo shortlist](v4/actuators.md)
+
+V4 follows 84 loops from pre-threaded yarn to a finished sock in simulation. The transfer tool moves 56 loops between beds. A folding ring presents 42 pairs to the toe linker. The model uses simulated confirmations. The hardware remains unbuilt.
+
+[![The travelling linker stitches the paired toe loops in the V4 simulation](v4/preview.jpg)](v4/README.md)
+
+## V3 · One supervised sock in Isaac Sim
 
 [Watch the complete cycle](v3/Nissen-V3.mp4) · [Download the OpenUSD stage](v3/Nissen-V3-USD.zip) · [Chapters, checks and replay instructions](v3/README.md)
 

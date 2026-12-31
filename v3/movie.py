@@ -161,8 +161,7 @@ def compose(pic, frames, i):
     return img
 
 
-def make_movie(folder, out):
-    frames = cycle.run()
+def captures(folder, frames):
     info = json.loads((folder/"info.json").read_text())
     assert not info["preview"] and info["frames"] == len(frames)
     with (folder/"captures.csv").open() as f:
@@ -176,7 +175,12 @@ def make_movie(folder, out):
         for key in ("chapter", "picks", "passes", "yarn"):
             assert row[key] == str(frames[i][key])
     assert all(i in indices for i in range(1,len(frames)) if frames[i]["picks"] != frames[i-1]["picks"])
+    return set(indices)
 
+
+def make_movie(folder, out):
+    frames = cycle.run()
+    indices = captures(folder, frames)
     cuts, cues, elapsed = [], [], 0
     for i, s in enumerate(frames):
         if i in indices:
@@ -192,6 +196,11 @@ def make_movie(folder, out):
                      s["pick"],s["rounds"],s["picks"],s["passes"],round(s["cam"],3),
                      round(s["tension"],5),s["drag"],round(s["feed"],5)))
         elapsed += repeats(s)
+    header = "usd_frame,render_frame,film_frame,chapter,mode,yarn,stop,action,needle,rounds,picks,passes,cam_degrees,roller,drag,feed"
+    encode(folder,out,frames,cuts,cues,elapsed,header,compose,repeats,567)
+
+
+def encode(folder,out,frames,cuts,cues,elapsed,header,panel,duration,poster,crf=18):
     meta = folder/"chapters.txt"
     with meta.open("w") as f:
         print(";FFMETADATA1",file=f)
@@ -199,26 +208,26 @@ def make_movie(folder, out):
             print(f"[CHAPTER]\nTIMEBASE=1/{FPS}\nSTART={start}\nEND={end}\ntitle={title}",file=f)
     cmd = ["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1600x900",
            "-r",str(FPS),"-i","pipe:0","-i",str(meta),"-map_chapters","1","-an","-c:v","libx264",
-           "-preset","fast","-crf","18","-pix_fmt","yuv420p","-movflags","+faststart",str(out)]
+           "-preset","fast","-crf",str(crf),"-pix_fmt","yuv420p","-movflags","+faststart",str(out)]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as enc:
         for i, source, *_ in cues:
             if i == source:
                 path = folder/f"f{i:04}.png"
                 with Image.open(path if path.exists() else path.with_suffix(".jpg")) as pic:
-                    view = compose(pic,frames,i)
-                if i == 567:
+                    view = panel(pic,frames,i)
+                if i == poster:
                     view.save(out.with_name("preview.jpg"),quality=92)
                 pixels = view.tobytes()
-            for _ in range(repeats(frames[i])):
+            for _ in range(duration(frames[i])):
                 enc.stdin.write(pixels)
         enc.stdin.close()
         if enc.wait():
             raise RuntimeError("FFmpeg failed")
     with out.with_suffix(".csv").open("w", newline="") as f:
         writer = csv.writer(f,lineterminator="\n")
-        writer.writerow("usd_frame,render_frame,film_frame,chapter,mode,yarn,stop,action,needle,rounds,picks,passes,cam_degrees,roller,drag,feed".split(","))
+        writer.writerow(header.split(","))
         writer.writerows(cues)
-    print(len(indices), "captures,", elapsed, "video frames,", elapsed/FPS, "seconds")
+    print(sum(i==src for i,src,*_ in cues), "captures,", elapsed, "video frames,", elapsed/FPS, "seconds")
 
 
 if __name__ == "__main__":
