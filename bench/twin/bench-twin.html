@@ -1,0 +1,223 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nissen three-needle bench • digital twin</title>
+<style>
+*{box-sizing:border-box}:root{--ink:#172f40;--paper:#f8f7f2;--red:#bc392c;--turq:#086f70;--muted:#526673;--line:#c7cfce;--ok:#1c7a3d;--bad:#bc392c}
+body{margin:0;background:#e8ebe8;color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+section{max-width:1260px;margin:18px auto;padding:26px 32px 22px;background:var(--paper);border:1px solid #d9dedb}
+small,.label,footer,.eyebrow{font:600 12px/1.4 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.09em}
+.eyebrow,footer{display:flex;justify-content:space-between;align-items:center;gap:1em;color:var(--muted)}
+.eyebrow{border-top:3px solid var(--ink);padding-top:10px}.accent{color:var(--red)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.2vw,41px);line-height:1.1;font-weight:650;letter-spacing:-.04em}
+section>p{max-width:96ch;margin-top:10px}
+button,select{font:inherit;font-weight:600;cursor:pointer;color:var(--ink);border:1px solid #acbbb9;border-radius:6px;padding:9px 15px;background:transparent;min-height:42px}
+button:hover{background:#e5eeea}button:focus-visible,input:focus-visible{outline:3px solid #d88628;outline-offset:3px}
+.deck{display:grid;grid-template-columns:1.15fr 1fr;gap:17px;margin-top:16px}
+.panel{border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0;background:#f4f4ed}
+.panel p{font-size:14px;color:var(--muted);margin-top:4px}
+svg{width:100%;display:block}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 22px;margin:16px 0}
+.controls label{font-size:14px;font-weight:600;display:block}
+.controls output{font-family:ui-monospace,Menlo,monospace;color:var(--turq)}
+.controls input[type=range]{width:100%;accent-color:var(--turq)}
+.verdict{border-radius:8px;padding:14px 18px;font-size:17px;font-weight:650}
+.verdict.ok{background:#e2f0e6;color:var(--ok);border:1px solid #9dc8ab}
+.verdict.bad{background:#f7e3e0;color:var(--bad);border:1px solid #e0a49c}
+.verdict.warn{background:#faf0dc;color:#8a5a12;border:1px solid #e3c98f}
+table{border-spacing:0;border-collapse:collapse;width:100%;font-size:15px;margin-top:13px}
+td,th{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:#fff;background:#234457;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+td:first-child{font-weight:600;min-width:150px}
+.note{background:#eeede4;border-left:3px solid #c5943f;padding:12px 16px;margin:15px 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#phase{font-size:20px;font-weight:650}
+@media screen and (max-width:870px){section{padding:16px;margin:8px 0}.deck,.controls{grid-template-columns:1fr}}
+</style></head><body>
+<section>
+<div class="eyebrow"><span>Bench twin • 3 needles</span><span class="accent">Concept geometry • unmeasured machine</span></div>
+<h1 style="margin-top:14px">Three-needle test bench</h1>
+<p>Digital twin of the bench in <a href="../freecad/build_bench.py">build_bench.py</a> (FreeCAD poses in <a href="../out/step/">out/step</a>).
+It runs the section-05 sequence — reach, grip, lift, lower, release, retract — on the centre needle while both
+neighbours are held at Work or Hold. Sliders change the <b>assumed</b> needle pitch, shank width, finger thickness and
+stroke; the clearance verdict uses the brief's own rule (section 04): pitch must exceed half the sum of tool and
+neighbour widths, plus positioning error and margin. Nothing here is measured on the real Nissen yet.</p>
+
+<div class="deck">
+ <div class="panel"><div class="label">Front view • tangential clearances (X–Z)</div>
+  <svg id="front" viewBox="0 0 520 330" role="img" aria-label="Front view of three needles and gripper fingers"></svg>
+  <p id="frontcap">Fingers approach near-closed, then close the last 0.2&nbsp;mm/side onto the pads.</p></div>
+ <div class="panel"><div class="label">Side view • reach &amp; lift (Y–Z section)</div>
+  <svg id="side" viewBox="0 0 520 330" role="img" aria-label="Side section of block, needle, loop and gripper"></svg>
+  <p id="sidecap">Jaw body stays outside the needle line; only the fingers enter the grip window.</p></div>
+</div>
+
+<div class="row">
+ <button id="play">Pause</button><button id="stepb">Step phase →</button>
+ <span id="phase">—</span><span id="counter" style="font-family:ui-monospace,monospace"></span>
+</div>
+<input type="range" id="scrub" min="0" max="599" value="0" style="width:100%;accent-color:var(--red)" aria-label="Sequence position">
+
+<div class="controls">
+ <label>Needle pitch P <output id="o_pitch"></output><input type="range" id="pitch" min="3.8" max="6" step="0.1" value="4.5"></label>
+ <label>Finger thickness <output id="o_ft"></output><input type="range" id="ft" min="1" max="2.4" step="0.1" value="1.6"></label>
+ <label>Shank width <output id="o_nw"></output><input type="range" id="nw" min="1.6" max="3" step="0.1" value="2.2"></label>
+ <label>Stroke (work→hold) <output id="o_stroke"></output><input type="range" id="stroke" min="4" max="12" step="0.5" value="8"></label>
+ <label>Positioning error ± <output id="o_err"></output><input type="range" id="err" min="0" max="0.5" step="0.05" value="0.15"></label>
+ <label>Neighbours <output id="o_neigh"></output><input type="range" id="neigh" min="0" max="1" step="1" value="0"></label>
+ <label>Lift resistance Fz <output id="o_fz"></output><input type="range" id="fz" min="0.2" max="6" step="0.2" value="1.5"></label>
+ <label>Pad friction μ (lubricated) <output id="o_mu"></output><input type="range" id="mu" min="0.05" max="0.6" step="0.05" value="0.25"></label>
+ <label>Normal force N per pad <output id="o_n"></output><input type="range" id="nn" min="1" max="20" step="1" value="6"></label>
+</div>
+
+<p class="verdict" id="verdict">—</p>
+
+<table><thead><tr><th>Quantity</th><th>Value</th><th>Reading</th></tr></thead><tbody id="nums"></tbody></table>
+
+<div class="note"><p><b>Grip rule (brief section 05).</b> Two pads, normal force N each: ideal static grip = 2μN must exceed measured
+Fz with margin, and stay below the measured damage limit of the shank. Slip, marking or bending on the spare needle
+rejects the tip. If either needle state (Work or Hold neighbours) fails approach clearance, stop — do not widen the
+sequence to compensate.</p></div>
+
+<footer><span>Bench twin • mirrors FreeCAD poses twin_01…03</span><span>3D-printable parts: ../out/stl</span></footer>
+</section>
+
+<script>
+const $=id=>document.getElementById(id)
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
+const PAD=0.4, APPROACH=0.2
+const phases=[
+ {name:'1 Retracted', note:'Carriage withdrawn; finger tips clear of the block front.'},
+ {name:'2 Reach in', note:'Radial slide moves fingers past the front face, near-closed.'},
+ {name:'3 Grip', note:'Thumb screw closes pads onto the straight shank. Record N.'},
+ {name:'4 Lift to Hold', note:'Vertical slide lifts centre needle by the stroke. Watch Fz and neighbours.'},
+ {name:'5 Lower to Work', note:'Return stroke; loop must stay on the hook, latch undisturbed.'},
+ {name:'6 Release & retract', note:'Open jaws, withdraw. Repeat with neighbours in the other state.'}]
+function params(){
+ return {P:+$('pitch').value, ft:+$('ft').value, nw:+$('nw').value, stroke:+$('stroke').value,
+  err:+$('err').value, neigh:+$('neigh').value?1:0, fz:+$('fz').value, mu:+$('mu').value, N:+$('nn').value}}
+function geometry(p){
+ const closedOuter=p.nw/2+PAD+p.ft
+ const gapClosed=p.P-closedOuter-p.nw/2
+ const gapApproach=gapClosed-APPROACH
+ const grip=2*p.mu*p.N
+ const margin=grip-p.fz
+ return {closedOuter, gapClosed, gapApproach, grip, margin,
+  passApproach:gapApproach>p.err+0.05, passGrip:margin>0.4*p.fz}}
+function poseAt(t,p){
+ // t in [0,1) over 6 phases; returns jawY (0=in, -14=out), jawOpen extra per side, centreZ, gripped
+ const ph=Math.floor(t*6), u=t*6-ph
+ let jawY=-14, open=APPROACH, cz=0
+ if(ph===1){jawY=-14+14*u}
+ if(ph===2){jawY=0; open=APPROACH*(1-u)}
+ if(ph===3){jawY=0; open=0; cz=p.stroke*u}
+ if(ph===4){jawY=0; open=0; cz=p.stroke*(1-u)}
+ if(ph===5){jawY=-14*u; open=APPROACH*u; cz=0}
+ if(ph===0){jawY=-14}
+ return {ph, jawY, open, cz}}
+function svgFront(p,g,pose){
+ const S=26, cx=260, base=268                 // px per mm (x), baseline px
+ const X=x=>cx+x*S
+ const nz=p.neigh*p.stroke*0                  // neighbours drawn at their own height below
+ const nTop=p.neigh?168:196                   // top of neighbour shank (px)
+ const cTop=196-pose.cz*4
+ let s='<rect x="0" y="0" width="520" height="330" fill="#f4f4ed"/>'
+ // block hint
+ s+='<rect x="'+(cx-7*p.P*S/2-26)+'" y="92" width="'+(7*p.P*S/2+52)+'" height="176" fill="#d7deda" stroke="#8aa0a8"/>'
+ s+='<text x="'+(cx-7*p.P*S/2-22)+'" y="86" font-size="12" fill="#526673" font-weight="600">BLOCK (grip window at centre)</text>'
+ // needles
+ const needle=(x,top,label,col)=>{
+   const w=Math.max(5,p.nw*S)
+   return '<rect x="'+(X(x)-w/2)+'" y="'+top+'" width="'+w+'" height="'+(base-top)+'" fill="'+col+'"/>'
+     +'<text x="'+X(x)+'" y="'+(top-8)+'" font-size="13" font-weight="700" text-anchor="middle" fill="'+col+'">'+label+'</text>'}
+ s+=needle(-p.P,nTop,'L','#7d94a6')+needle(p.P,nTop,'R','#7d94a6')+needle(0,cTop,'C','#bc392c')
+ // fingers (closed-on-pad position + open offset, shifted by jawY in side view only; front shows X)
+ const fi=p.nw/2+PAD+pose.open, fo=fi+p.ft
+ const fh=58, fz=cTop+52
+ const finger=(sgn)=>{
+   const x0=sgn<0?X(-fo):X(fi), x1=sgn<0?X(-fi):X(fo)
+   return '<rect x="'+x0+'" y="'+fz+'" width="'+(x1-x0)+'" height="'+fh+'" rx="3" fill="#e07b39" stroke="#9a4d14"/>'
+     +'<rect x="'+(sgn<0?x1-PAD*S:x0)+'" y="'+fz+'" width="'+(PAD*S)+'" height="'+fh+'" fill="#5a4a3a"/>'}
+ s+=finger(-1)+finger(1)
+ s+='<text x="'+cx+'" y="'+(fz+fh+22)+'" font-size="12" text-anchor="middle" fill="#9a4d14" font-weight="600">fingers + pads</text>'
+ // gap dimension R finger outer -> R neighbour face
+ const gx0=X(fo), gx1=X(p.P-p.nw/2), gy=fz+fh+44
+ const col=g.gapApproach>p.err? '#1c7a3d':'#bc392c'
+ s+='<line x1="'+gx0+'" y1="'+gy+'" x2="'+gx1+'" y2="'+gy+'" stroke="'+col+'" stroke-width="2"/>'
+ s+='<text x="'+((gx0+gx1)/2)+'" y="'+(gy-6)+'" font-size="13" font-weight="700" text-anchor="middle" fill="'+col+'">gap '+g.gapClosed.toFixed(2)+' mm</text>'
+ // pitch dimension
+ const py=306
+ s+='<line x1="'+X(-p.P)+'" y1="'+py+'" x2="'+X(0)+'" y2="'+py+'" stroke="#175a63" stroke-width="2"/>'
+ s+='<text x="'+X(-p.P/2)+'" y="'+(py-6)+'" font-size="13" font-weight="700" text-anchor="middle" fill="#175a63">P = '+p.P.toFixed(1)+' mm</text>'
+ s+='<line x1="'+X(-p.P)+'" y1="60" x2="'+X(-p.P)+'" y2="'+(py+4)+'" stroke="#175a63" stroke-dasharray="3 4"/>'
+ return s}
+function svgSide(p,g,pose){
+ let s='<rect x="0" y="0" width="520" height="330" fill="#f4f4ed"/>'
+ const bx=330, by=70                          // block front face x, top y (px); scale 4px/mm vertical-ish
+ // base + block section
+ s+='<rect x="60" y="268" width="420" height="18" fill="#b9c4c0"/>'
+ s+='<rect x="'+bx+'" y="'+by+'" width="120" height="198" fill="#c3cfd2" stroke="#7d94a6"/>'
+ s+='<rect x="'+(bx-4)+'" y="150" width="34" height="52" fill="#eef1ee" stroke="#7d94a6"/>'
+ s+='<text x="'+(bx+62)+'" y="'+(by+16)+'" font-size="12" font-weight="600" fill="#526673">NEEDLE BLOCK</text>'
+ // centre needle vertical in block, hook above
+ const nx=bx+12, nTop=58-pose.cz*4
+ s+='<rect x="'+nx+'" y="'+nTop+'" width="9" height="210" fill="#bc392c"/>'
+ s+='<path d="M'+nx+' '+nTop+' q-16 4 -14 22" stroke="#bc392c" stroke-width="8" fill="none"/>'
+ s+='<text x="'+nx+'" y="'+(nTop-12)+'" font-size="13" font-weight="700" fill="#bc392c">centre needle</text>'
+ // test loop (yarn) through hook
+ s+='<path d="M'+(nx-14)+' '+(nTop+18)+' q-26 46 6 78 q30 30 64 6" stroke="#c33c2a" stroke-width="2.5" fill="none" stroke-dasharray="6 3"/>'
+ s+='<text x="196" y="238" font-size="12" fill="#c33c2a" font-weight="600">test loop under tension</text>'
+ // spring bar hint above grip zone
+ s+='<rect x="'+(bx-2)+'" y="128" width="26" height="10" fill="#c8a24a"/>'
+ s+='<text x="'+(bx+30)+'" y="136" font-size="11" fill="#8a5a12">spring bar</text>'
+ // gripper: carriage | jaw arm | jaw body | finger reaching in
+ const jx=250+pose.jawY*4
+ s+='<rect x="70" y="120" width="16" height="150" fill="#5b7a8c"/>'
+ s+='<text x="46" y="112" font-size="12" font-weight="600" fill="#33505f">carriage</text>'
+ const lift=pose.cz*4
+ s+='<rect x="86" y="'+(140-lift)+'" width="70" height="16" fill="#2e7f7a"/>'
+ s+='<rect x="156" y="'+(140-lift)+'" width="'+(jx-156)+'" height="14" fill="#2e7f7a"/>'
+ s+='<rect x="'+jx+'" y="'+(136-lift)+'" width="52" height="26" fill="#2e7f7a"/>'
+ s+='<text x="'+(jx+2)+'" y="'+(128-lift)+'" font-size="12" font-weight="600" fill="#1d5a56">jaw body</text>'
+ // finger blade from jaw body to needle (side: both fingers overlap in projection)
+ const tip=Math.max(jx+52, nx+6)
+ s+='<rect x="'+(jx+52)+'" y="'+(146-lift)+'" width="'+(tip-(jx+52))+'" height="10" fill="#e07b39" stroke="#9a4d14"/>'
+ s+='<text x="'+(jx+56)+'" y="'+(196-lift)+'" font-size="12" font-weight="600" fill="#9a4d14">finger '+(pose.jawY<0?'retracted':'at shank')+'</text>'
+ // lift arrow
+ if(pose.cz>0.1) s+='<path d="M'+(nx+34)+' '+(190-pose.cz*2)+' v-34 m-7 8 l7 -8 l7 8" stroke="#086f70" stroke-width="3" fill="none"/>'
+ s+='<text x="60" y="312" font-size="12" fill="#526673">stroke drawn ×½ — see readout</text>'
+ return s}
+let t=0.08, playing=true, last=performance.now()
+function render(){
+ const p=params(), g=geometry(p), pose=poseAt(t,p)
+ for(const k of ['pitch','ft','nw','stroke','err','fz','mu','nn'])
+   $('o_'+k).textContent={pitch:p.P.toFixed(1)+' mm',ft:p.ft.toFixed(1)+' mm',nw:p.nw.toFixed(1)+' mm',
+    stroke:p.stroke.toFixed(1)+' mm',err:'±'+p.err.toFixed(2)+' mm',fz:p.fz.toFixed(1)+' N',mu:p.mu.toFixed(2),nn:p.N+' N'}[k]
+ $('o_neigh').textContent=p.neigh?'Hold (up)':'Work (down)'
+ $('front').innerHTML=svgFront(p,g,pose)
+ $('side').innerHTML=svgSide(p,g,pose)
+ $('phase').textContent=phases[pose.ph].name
+ $('counter').textContent='phase '+(pose.ph+1)+' / 6'
+ $('frontcap').textContent=phases[pose.ph].note
+ $('sidecap').textContent='Centre lift '+pose.cz.toFixed(1)+' mm • jaw reach '+(pose.jawY+14).toFixed(0)+' / 14 mm • extra jaw opening '+(pose.open).toFixed(1)+' mm/side'
+ $('scrub').value=Math.floor(t*600)
+ const rows=[
+  ['Pitch P', p.P.toFixed(2)+' mm','2R·sin(π/84) — measure R or pitch directly on the machine rim'],
+  ['Closed gap (finger→neighbour)', g.gapClosed.toFixed(2)+' mm', g.gapClosed>0?'positive: fingers fit beside neighbours':'OVERLAP: fingers would strike a neighbour'],
+  ['Approach gap (reach-in)', g.gapApproach.toFixed(2)+' mm', 'must exceed positioning error '+p.err.toFixed(2)+' mm plus margin'],
+  ['Grip capacity 2μN', g.grip.toFixed(2)+' N', 'vs Fz '+p.fz.toFixed(1)+' N → margin '+(g.margin>=0?'+':'')+g.margin.toFixed(2)+' N'],
+  ['Finger outer extent from centre', g.closedOuter.toFixed(2)+' mm','shank half + pad + finger thickness']]
+ $('nums').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td style="font-family:ui-monospace,monospace;font-weight:650">'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')
+ const v=$('verdict')
+ if(!g.passApproach){v.className='verdict bad';v.textContent='⛔ Approach clearance fails at these settings: reach-in gap '+g.gapApproach.toFixed(2)+' mm ≤ error+margin '+p.err.toFixed(2)+' mm. Thinner fingers, larger real pitch, or a different tip — do not force it.'}
+ else if(!g.passGrip){v.className='verdict bad';v.textContent='⛔ Grip fails on paper: 2μN = '+g.grip.toFixed(2)+' N does not cover Fz = '+p.fz.toFixed(1)+' N with margin. Increase pad friction/area or N (below shank damage limit) — measure both on the bench.'}
+ else if(g.gapApproach<p.err+0.2){v.className='verdict warn';v.textContent='⚠ Marginal: approach gap '+g.gapApproach.toFixed(2)+' mm passes error budget but leaves <0.2 mm spare. Prove it slowly on the bench with neighbours in both states before any machine trial.'}
+ else{v.className='verdict ok';v.textContent='✓ Clearances and grip pass on paper at these assumed dimensions. Bench proof still required: no neighbour movement, no loop/latch contact, no slip or marking.'}}
+function frame(now){
+ if(playing){t=((now-last)/9000+t)%1; last=now; render()}
+ requestAnimationFrame(frame)}
+$('play').onclick=()=>{playing=!playing; $('play').textContent=playing?'Pause':'Play'; last=performance.now()}
+$('stepb').onclick=()=>{playing=false; $('play').textContent='Play'; t=((Math.floor(t*6)+1)/6+0.01)%1; render()}
+$('scrub').oninput=e=>{playing=false; $('play').textContent='Play'; t=+e.target.value/600; render()}
+for(const id of ['pitch','ft','nw','stroke','err','neigh','fz','mu','nn']) $(id).oninput=render
+render(); requestAnimationFrame(frame)
+</script></body></html>

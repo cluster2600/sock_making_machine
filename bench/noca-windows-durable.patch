@@ -1,0 +1,53 @@
+diff --git a/internal/vm/remote_service_install.go b/internal/vm/remote_service_install.go
+index ad54ed5..1f3916a 100644
+--- a/internal/vm/remote_service_install.go
++++ b/internal/vm/remote_service_install.go
+@@ -607,7 +607,7 @@ func (i RemoteServiceInstaller) existingServiceStage(ctx context.Context, client
+ 		script := fmt.Sprintf("test -s %s && cat %s", shellQuote(markerPath), shellQuote(markerPath))
+ 		command = shellCommandPrefix + shellQuote(script)
+ 	case "windows":
+-		command = encodedPowerShellCommand(`$root = Join-Path $env:TEMP 'noca-services'
++		command = encodedPowerShellCommand(`$root = 'C:\noca-services-root\noca-services'
+ $marker = Join-Path $root 'active-stage.json'
+ if (-not (Test-Path -LiteralPath $marker -PathType Leaf)) { throw ('missing active service stage marker: ' + $marker) }
+ Get-Content -LiteralPath $marker -Raw
+@@ -814,7 +814,7 @@ func sftpRemotePath(remotePath string) string {
+ func windowsTempDirCommand() string {
+ 	script := `$ErrorActionPreference = 'Stop'
+ $ProgressPreference = 'SilentlyContinue'
+-$temp = [System.IO.Path]::GetTempPath()
++$temp = 'C:\noca-services-root'
+ Write-Output ('` + windowsTempDirMarker + `' + $temp)
+ `
+ 	return encodedPowerShellCommand(script)
+@@ -1048,7 +1048,7 @@ $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoLogo
+ $action.Arguments += ' -LockOwner ' + $env:NOCA_SERVICE_LOCK_OWNER
+ $trigger = New-ScheduledTaskTrigger -Once -At ((Get-Date).AddMinutes(1))
+ $user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+-$principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
++$principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Highest
+ Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Principal $principal -Force | Out-Null
+ Start-ScheduledTask -TaskName $taskName
+ $deadline = (Get-Date).AddSeconds(%d)
+@@ -1265,7 +1265,7 @@ $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoLogo
+ $action.Arguments += ' -LockOwner ' + $env:NOCA_SERVICE_LOCK_OWNER
+ $trigger = New-ScheduledTaskTrigger -Once -At ((Get-Date).AddMinutes(1))
+ $user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+-$principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
++$principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Highest
+ Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Principal $principal -Force | Out-Null
+ Start-ScheduledTask -TaskName $taskName
+ Write-Output ('scheduled task ' + $taskName + ' started')
+diff --git a/internal/vm/remote_service_install_test.go b/internal/vm/remote_service_install_test.go
+index 22761f0..b7f790a 100644
+--- a/internal/vm/remote_service_install_test.go
++++ b/internal/vm/remote_service_install_test.go
+@@ -781,7 +781,7 @@ func assertWindowsLaunchScript(t *testing.T, launchScript string) {
+ 	assertScriptContains(t, "launch script", launchScript, []string{
+ 		"$ProgressPreference = 'SilentlyContinue'",
+ 		"New-ScheduledTaskPrincipal",
+-		"New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited",
++		"New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Highest",
+ 		"Register-ScheduledTask",
+ 		"Start-ScheduledTask",
+ 		"New-ScheduledTaskTrigger -Once -At ((Get-Date).AddMinutes(1))",

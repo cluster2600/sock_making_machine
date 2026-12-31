@@ -27,6 +27,10 @@ Holding alternate edge needles out of work lets the centre knit more rows than t
 
 These examples adapt [Karen Ramel’s no-wrap method](https://static1.squarespace.com/static/5d0ae9db8fa74b00019361f0/t/6208abd8ab210a0d49fa7002/1644735458518/csm_cdrhhsocks.pdf#page=4) and [Amy Sanders’ needle-count worksheet](https://www.crazymokes.com/wp-content/uploads/2019/10/ACS.foot_.row_.sizing.worksheet.pdf#page=3). The [Verdun Semi-Automatic manual](https://www.angoravalley.com/sockmachines/manuals/WorkingFINAL%20Operating%20Verdun_Semi_Automatic%20Rev%202.pdf#page=5) illustrates a different mechanical approach to needle lifting.
 
+## Three-needle test bench
+
+The first physical test from the brief — three spare needles, centre needle gripped and lifted by a prototype picker while neighbours stay put — is designed parametrically in [bench/](bench/README.md): FreeCAD source, print-ready STLs (base, needle block, interchangeable pitch combs, gripper, slides, instrumentation mounts), a clearance/grip analysis, and an animated digital twin. All machine dimensions there are assumed placeholders pending measurement of a spare needle.
+
 ## Prototype status
 
 The simulator visualises needle selections only. It has no machine-control output. The operator handles yarn changes, ribber transfers, rejoining and toe closure. The first proposed test uses three spare needles to check whether the picker can grip and release the centre shank without disturbing either neighbour or the yarn.
