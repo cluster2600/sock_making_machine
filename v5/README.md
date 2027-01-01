@@ -2,6 +2,8 @@
 
 [OpenUSD scene](Nissen-V5-USD.zip) · [RTX captures](Nissen-V5-RTX.zip) · [Component catalogue](catalog.csv) · [All 131 design decisions](coverage.csv) · [Run record](run.json)
 
+[One-machine budget](cost.md) · [Excel workbook](Nissen-V5-BOM.xlsx) · [PDF](Nissen-V5-BOM.pdf) · [CSV with sources](Nissen-V5-BOM.csv)
+
 [![Isaac Sim views of the machine, transfer, heel and toe stations](preview.jpg)](Nissen-V5-RTX.zip)
 
 **The model completes one sock with simulated feedback.** It starts indexed, with both yarns threaded and clamped and the linker loaded. The 84-slot cylinder and 42-slot ribber remain an example configuration. No physical Nissen, encoder data or Jetson was available. The model cannot establish that a hook caught yarn or that a motor has enough torque.
@@ -34,7 +36,7 @@ The [catalogue](catalog.csv) lists 56 product or material entries, represented b
 | donor | 1 | Confirm model, condition, slot geometry, ribber registration and drive ratio |
 | excluded | 8 | Test equipment, consumables and bench supplies outside the installed model |
 
-These are **engineering candidates**. Some entries are product families or proposed order codes. The four LMD11 stages were offered for preorder. The [earlier comparison](../v4/economy/README.md#2-keep-the-two-tools-separate) puts that substitution alone at about CHF 643 extra net before fitting. The additional dial lift, feedback and integration also change cost. The V4 budget cannot be used as a V5 quotation.
+These are **engineering candidates**. Some entries are product families or proposed order codes. The four LMD11 stages were offered for preorder. The [earlier comparison](../v4/economy/README.md#2-keep-the-two-tools-separate) puts that substitution alone at about CHF 643 extra net before fitting. The additional dial lift, feedback and integration also change cost. The [V5 cost breakdown](cost.md) includes these changes and separates advertised prices from estimates.
 
 | Axis | Drive choice | Modelled motion |
 | --- | --- | --- |

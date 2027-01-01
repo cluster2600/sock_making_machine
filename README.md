@@ -8,6 +8,8 @@ A reversible robotic conversion concept for an antique circular sock knitter wit
 
 [Explore V5](v5/README.md) · [Download the twin](v5/Nissen-V5-USD.zip) · [22 Isaac Sim views](v5/Nissen-V5-RTX.zip) · [Component catalogue](v5/catalog.csv) · [Selection and open fit checks](v5/coverage.csv)
 
+**One V5 prototype in Switzerland** costs an estimated **CHF 88,266** with 480 hours of owner labour or **CHF 183,448** fully hired, including VAT and a 25% reserve. [One-machine budget](v5/cost.md) · [Excel workbook](v5/Nissen-V5-BOM.xlsx) · [PDF](v5/Nissen-V5-BOM.pdf) · [CSV with sources](v5/Nissen-V5-BOM.csv)
+
 The V5 model links 16 motion axes and 13 auxiliary servos to the knitting cycle. Follow a loop from cast-on through ribber transfer, heel and toe shaping, folding and seam closure. The [C++ simulation](v5/core/cycle.cpp) checks each confirmation before advancing. All sensor observations are simulated. Physical fit and loaded performance remain open.
 
 [![Isaac Sim review of the V5 Nissen conversion and its knitting sequence](v5/preview.jpg)](v5/README.md)
