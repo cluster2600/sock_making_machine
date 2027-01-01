@@ -1,0 +1,89 @@
+{
+  "date": "2027-01-01",
+  "scope": "Kinematic playback on a proposed 84/42 donor. Synthetic confirmations only. No physical commissioning.",
+  "application": "Isaac Sim 6.3",
+  "kit": "110.4.2+production.399290.36ca6bbb.gl",
+  "renderer": "RTX RayTracedLighting",
+  "gpu": "NVIDIA GeForce RTX 4080",
+  "timeline": {
+    "frames": 1662,
+    "fps": 12,
+    "preview": false,
+    "prims_in_kit": 1490,
+    "captures": 22,
+    "frames_captured": [
+      0,
+      82,
+      113,
+      177,
+      213,
+      260,
+      428,
+      447,
+      565,
+      850,
+      888,
+      902,
+      1058,
+      1070,
+      1280,
+      1490,
+      1509,
+      1524,
+      1550,
+      1620,
+      1637,
+      1661
+    ],
+    "render_seconds": 26.19,
+    "phase": "V5_CAPTURE_OK"
+  },
+  "simulation": {
+    "language": "C++20",
+    "accepted_confirmations": 1136,
+    "owner_transitions": 240,
+    "catches": 84,
+    "bed_transfers": 56,
+    "rounds": 57,
+    "picks": 105,
+    "passes": 102,
+    "toe_pairs": 42,
+    "discharges": 1
+  },
+  "fault_injections": {
+    "missing": 1136,
+    "incorrect": 1136,
+    "stale": 1136,
+    "stopped_without_advancing": 3408
+  },
+  "hardware_study": {
+    "catalog_lines": 56,
+    "instances": 184,
+    "pulse_axes": 16,
+    "ttl_servos": 13,
+    "slide_travel_used_mm": [
+      13,
+      13,
+      64,
+      48,
+      76,
+      85,
+      41
+    ],
+    "max_angular_rounding_error_degrees": 0.026786,
+    "calibrated": false
+  },
+  "checks": [
+    "C++20 with compiler warnings as errors and separate address and undefined behaviour sanitizer run",
+    "C++ event states compared with V4 at all 1662 presentation frames",
+    "All 131 Economy line names matched and selected component quantities verified in the archived scene",
+    "USD validation, V4 regression suite and V5 slide, axis, bus and pulse checks",
+    "Full Kit timeline, capture sizes, chapters, nonblank contents and visual review"
+  ],
+  "sha256": {
+    "V5.usdc": "67527d054f5bf5d419bc6b56395a8bfc1d204f59b060deeddc5c56d1f747c02b",
+    "Nissen-V5-USD.zip": "328eae21544cc43547c68ffff830a20d921a522a07d9c2c54794646d8573b0e1",
+    "Nissen-V5-RTX.zip": "8bf5fff7cfcccf9b95015c0c1b5eb6af258dcde94851bb4e81fbf96072191755",
+    "events.csv": "67127b53a7b08fa1fa8c9a64fd83f4380825b653080d277681073dd465e0f11a"
+  }
+}

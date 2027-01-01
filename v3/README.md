@@ -2,7 +2,7 @@
 
 [Watch the film (1 min 52 s)](Nissen-V3.mp4) · [Download the scene](Nissen-V3-USD.zip) · [Frame log](Nissen-V3.csv) · [Run record](run.json)
 
-[Original render runner and 1,075 captures](https://github.com/cluster2600/sock_macking_machine/tree/isaac-captures-20261231/captures/v3)
+[Original render runner and 1,075 captures](https://github.com/cluster2600/sock_making_machine/tree/isaac-captures-20261231/captures/v3)
 
 [![A short row in the V3 model alongside the current needle selection](preview.jpg)](Nissen-V3.mp4)
 

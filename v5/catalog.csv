@@ -1,0 +1,57 @@
+key,make,model,quantity,source,economy_rows,qualification
+N23,StepperOnline,23HS30-5004D-E1000,7,https://www.omc-stepperonline.com/tes-series-1-axis-2-0nm-283-22oz-in-nema-23-closed-loop-stepper-kit-driver-cl57te-w-power-supply-1-cltes20,17 29 49 50 66 79 88,1-CLTES20 kit motor with 8 mm shaft. Require torque curve at 36 V
+Gear,StepperOnline,EG23-G5-D8,1,https://www.omc-stepperonline.com/eg-series-planetary-gearbox-gear-ratio-5-1-backlash-15-arc-min-for-8mm-shaft-nema-23-stepper-motor-eg23-g5-d8,18,5 to 1. Check pilot tolerance and reversal backlash
+Limiter,R+W,SK2 size 10,1,https://www.rw-america.com/product/sk2/,20,Release band and hub bores depend on measured donor limit
+Small,StepperOnline,LMD11S18BAM10-050,2,https://www.omc-stepperonline.com/nema-11-stepper-ball-screw-linear-actuator-1-0a-stroke-50mm-0-10nm-14-16oz-in-lead-2mm-0-07874-with-sensor-lmd11s18bam10-050,24,50 mm travel. Preorder. Requires external gravity retention
+Long,StepperOnline,LMD11S18BAM10-100,2,https://www.omc-stepperonline.com/nema-11-stepper-ball-screw-linear-actuator-1-0a-stroke-100mm-0-10nm-14-16oz-in-lead-2mm-0-07874-with-sensor-lmd11s18bam10-100,45,100 mm travel. Preorder. Verify carriage moments
+DM,StepperOnline,DM320T,4,https://www.omc-stepperonline.com/digital-stepper-driver-0-3-2-2a-10-30vdc-for-nema-8-11-14-16-17-stepper-motor-dm320t,24 45,24 V supply. Match motor phase current and differential input
+Scale,RLS,LM10IC005EA10F00,4,https://www.rls.si/eng/lm10-linear-and-rotary-magnetic-encoder-system?partNumbers=LM10IC005EA10F00,25 46,Match magnetic scale and input rate. Verify reference and read gap
+VXB,VXB,1123-4652,3,https://vxb.com/products/linear-motion-stage-actuator-with-1204-ball-screw,35 50 69,1204 stage only. Stock motor removed. Check guide and actual coupling
+Brake,StepperOnline,23HS30-5004D-E1000-B280,3,https://www.omc-stepperonline.com/s-series-nema-23-closed-loop-stepper-motor-2-0nm-283-28oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-23hs30-5004d-e1000-b280,36 50 70,24 V brake. Longer housing. Test retention and independent catch
+CL57,StepperOnline,CL57TE,10,https://www.omc-stepperonline.com/te-series-closed-loop-stepper-driver-0-5-7-0a-24-50vdc-for-nema-17-23-24-stepper-motor-cl57te,17 29 37 49 50 66 71 79 88,Seven in kits and three for lifts
+Ext,StepperOnline,CE2-M2-20,10,https://www.omc-stepperonline.com/1-7m-67-awg20-motor-and-encoder-extension-cable-kit-for-nema-23-and-24-closed-loop-stepper-motors-ce2-m2-20,17 29 38 49 50 66 72 79 88,Seven in kits. Separate brake wires required
+Relay,Phoenix Contact,2966171,3,https://ch.rs-online.com/web/p/elektromechanisches-interfacerelais/3588301,39 50 73,Brake control interface only. Check suppression
+N17,StepperOnline,17HS15-1504D-E1K,2,https://www.omc-stepperonline.com/1-axis-closed-loop-stepper-cnc-kit-42ncm-59-48oz-in-nema-17-motor-driver-1-cl42t-s04-v41,82,Motor from 1-CL42T-S04-V41. 5 mm D shaft
+CL42,StepperOnline,CL42T-V41,2,https://www.omc-stepperonline.com/1-axis-closed-loop-stepper-cnc-kit-42ncm-59-48oz-in-nema-17-motor-driver-1-cl42t-s04-v41,82,Kit driver. Confirm 1600 pulse configuration and torque at 24 V
+Pinion,RobotDigg,GT2-20T-5B-6,2,https://www.robotdigg.com/product/9,83,5 mm motor bore
+Pulley,Ampere Electronics,GT2 80T 8 mm bore 6 mm,2,https://ampere-electronics.com/product/80teeth-gt2-timing-belt-pulley-8mm-bore/,83,Vendor specification. Support on separate 8 mm shaft
+Belt,RobotDigg,200-2GT-6,2,https://www.robotdigg.com/product/233,83,Check tooth engagement and flange clearance
+Servo,ROBOTIS,XC330-T288-T,13,https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/,28 44 56 63 64 68 78 91 92,11.1 V TTL. Validate each linkage force and bus latency
+Bus,ROBOTIS,U2D2 902-0132-000,1,https://shop-global.robotis.com/shop/item.php?it_id=902-0132-000,105,Data adapter only. Fused power branches needed
+Angle,Omron,E6B2-CWZ1X 2000P/R 2M,3,https://industrial.omron.eu/en/products/E6B2-CWZ1X-2000P-R-2M,22 87,5 V differential ABZ. 6 mm shaft needs flexible coupling
+Force,FUTEK,LSB200 FSH00104,3,https://media.futek.com/content/futek/files/pdf/productdrawings/fsh00102.pdf#page=3,33 48 68,44.5 N full scale with M3 load interfaces. Check low-force noise
+Amp,FUTEK,IAA100 FSH03863,3,https://www.futek.com/store/instruments/analog-amplifier/strain-gauge-analog-amplifier-voltage-output-iaa100/fsh03863,33 48 68,Condition bridge to PLC voltage inputs. Calibrate with weights
+Tension,Hans Schmidt,FS1-50,2,https://www.hans-schmidt.com/en/produkt-details/tension-sensor-fs1/,61,Verify 0-50 cN span and output option against yarn
+Yarn,Eltex,UPG 16730,3,https://eltex.se/products/eltex-upg-yarn-break-detector/,60 90,Piezo yarn motion. Gate during intentional stops
+Cut,Orbit Instruments,YC05,3,https://orbit-india.com/yc05.html,64 91,Test cutting both knitting yarns and seam thread
+Bin,Omron,E3Z-T61 2M,1,https://industrial.omron.eu/en/products/E3Z-T61-2M,93,Through-beam pair with NPN signal
+Jetson,NVIDIA,Jetson Orin Nano Super 945-13766-0005-000,1,https://developer.nvidia.com/embedded/faq,94,Development kit. Vision and logging only
+Camera,Waveshare,31671 OV9281 USB A,4,https://www.waveshare.com/product/modules/cameras-audio-video/ov9281-1mp-usb-camera-a.htm,96,Inspect when stopped. Confirm focus and fresh frame timestamps
+Hub,StarTech,ST7300USBME,1,https://www.startech.com/en-us/products/st7300usbme,99,Verify USB topology and real throughput on Jetson
+PLC,Siemens,6ES7212-1AG50-0XB0,1,https://ch.rs-online.com/web/p/sps-zentralbaugruppen/0432051,100,Standard PLC. Sequence only
+ADC,Siemens,6ES7231-4HF50-0XB0,1,https://sieportal.siemens.com/en-gb/products-services/detail/6ES7231-4HF50-0XB0,104,SM 1231 AI 8. Five conditioned force or tension inputs planned
+Motion,ZMotion,ZMC416BE,1,https://www.zmotionglobal.com/upload/ZMC416BE%20EtherCAT%20%26%20Pulse%20Motion%20Controller%20User%20Manual%20V1.6.2.pdf,101 102,15 differential pulse axes plus NPN pair for take-down. Output conditioning TBD
+Counters,ZMotion,ZIO16082M,2,https://www.zmotionglobal.com/upload/ZIO%20CAN%20Expansion%20Module%20User%20Manual%20V2.2.2.pdf#page=6,102 103,Use both ABZ ports as inputs on each module. Validate CAN latency
+IO,ZMotion,ZIO1616M-PNP,1,https://www.zmotionglobal.com/upload/ZIO%20CAN%20Expansion%20Module%20User%20Manual%20V2.2.2.pdf#page=6,103,PNP proximity input bank. Verify addresses and isolation
+Prox,SICK,IMF08-02BPSNC0S,12,https://cdn.sick.com/media/pdf/4/44/244/dataSheet_IMF08-02BPSNC0S_1076745_en.pdf,109,Non-safety datums only
+End,Omron,D4F-102-3D,14,https://files.omron.eu/downloads/latest/datasheet/en/c124_d4f_small_safety_limit_switch_datasheet_en.pdf?v=8#page=2,111,Travel switches in pairs. Verify space and actuation force
+Logic,Mean Well,NDR-120-24,1,https://ch.rs-online.com/web/p/din-schienen-netzteile/1222214,112,Control supply. Check current budget
+Drive24,Mean Well,NDR-240-24,6,https://www.simpex.ch/shop/stromversorgungen/netzteile-ac-dc/hutschienennetzteile/mean-well-ndr-240-24-240w-hutschienen-netzteil-24v-10a/,27 113,Two small axis banks and three lifts and fold/index. Add other load provision
+Drive36,Mean Well,LRS-200-36,7,https://www.omc-stepperonline.com/tes-series-1-axis-2-0nm-283-22oz-in-nema-23-closed-loop-stepper-kit-driver-cl57te-w-power-supply-1-cltes20,17 29 49 50 66 79 88,Included in 1-CLTES20 kits. Verify inrush
+ServoDC,Mean Well,LRS-350-12,1,https://display.meanwell.com/Upload/PDF/LRS-350/LRS-350-SPEC.PDF#page=2,114,Trim and measure 11.1 V before connecting. Check fusing
+SenseDC,Mean Well,MDR-20-5,1,https://www.meanwell.com/Upload/PDF/MDR-20/MDR-20-SPEC.PDF,114,Dedicated encoder supply. Check line drop
+Box,Rittal,AX 1038000,2,https://ch.rs-online.com/web/p/wandgehause/2023906,116,Economy enclosures. Layout and thermal sizing on hold
+Safety,Pilz,PNOZ X2.8P 777301,3,https://ch.rs-online.com/web/p/sicherheitsrelais/9186686,123,Channel assignment pending risk assessment
+Stop,Schneider Electric,XALK178G,2,https://ch.rs-online.com/web/p/not-aus-schalter/6094714,124,Two emergency stop stations pending validation
+Guard,Telemecanique,XCSPA492,2,https://ch.rs-online.com/web/p/sicherheitsverriegelungsschalter/1329174,125,Non-locking. May require replacement after stopping test
+Contactor,Schneider Electric,LC1D09BD,2,https://ch.rs-online.com/web/p/schutze/3949807,127,Verify interrupt rating and monitored isolation
+Tape50,RLS,MS10AM100AM050,2,https://cdn.rls.si/documents/datasheets/MSD01_10.pdf,25,Proposed order code. Check single reference at 50 mm and read gap
+Tape100,RLS,MS10AM150AM050,2,https://cdn.rls.si/documents/datasheets/MSD01_10.pdf,46,Proposed order code. Confirm usable travel and reference position
+Coupling,Omron,E69-C68B,2,https://industrial.omron.eu/en/products/E6B2-CWZ1X-2000P-R-2M,87,6 to 8 mm for independent output feedback. Verify speed and alignment
+Frame,Motedis,40 x 40 L slot 8,2,https://www.motedis.ch/de/aluminium-profile-prices,10,Two representative rails in study. Cut list unmeasured
+Panel,Faserplast,340000.010 6 mm PC,2,https://faserplast.ch/platten/pc-platte/pc-platte-zuschnitt-6-mm?number=340000.010,14,Two sample side panels. No containment rating assumed
+SSD,Kingston,NV3 SNV3S/500G,1,https://www.kingston.com/datasheets/SNV3S_en.pdf,95,500 GB M.2 2280. Verify boot and heat in cabinet
+Lead,SICK,YF2A14-020VB3XLEAX 2096234,12,https://cdn.sick.com/media/pdf/7/57/257/dataSheet_YF2A14-020VB3XLEAX_2096234_en.pdf,110,M12 A-coded 4-pin 2 m fixed cable. Measure reach
+Key,Telemecanique,XCSZ11,2,https://telemecaniquesensors.com/global/en/product/reference/XCSZ11,126,Confirm door approach and locking requirements
+Switch,Siemens,SCALANCE XB005 6GK5005-0BA00-1AB2,1,https://sieportal.siemens.com/en-us/products-services/detail/6GK5005-0BA00-1AB2,106,Five 10/100 LAN ports. Serial isolation remains separate
+PanelHMI,Siemens,KTP400 Basic 6AV2123-2DB03-0AX0,1,https://sieportal.siemens.com/en-id/products-services/detail/6AV2123-2DB03-0AX0,108,Ordinary requests only. Verify software versions and response to link loss

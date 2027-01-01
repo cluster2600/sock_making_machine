@@ -4,9 +4,17 @@ A reversible robotic conversion concept for an antique circular sock knitter wit
 
 [Interactive simulator](Nissen.html) · [38-second demonstration](Nissen.mp4) · [Five-page engineering brief](Nissen.pdf)
 
+## V5 · Instrumented Nissen and C++20 cycle
+
+[Explore V5](v5/README.md) · [Download the twin](v5/Nissen-V5-USD.zip) · [22 Isaac Sim views](v5/Nissen-V5-RTX.zip) · [Component catalogue](v5/catalog.csv) · [Selection and open fit checks](v5/coverage.csv)
+
+The V5 model links 16 motion axes and 13 auxiliary servos to the knitting cycle. Follow a loop from cast-on through ribber transfer, heel and toe shaping, folding and seam closure. The [C++ simulation](v5/core/cycle.cpp) checks each confirmation before advancing. All sensor observations are simulated. Physical fit and loaded performance remain open.
+
+[![Isaac Sim review of the V5 Nissen conversion and its knitting sequence](v5/preview.jpg)](v5/README.md)
+
 ## V4 · Automatic cast-on, transfers and toe linking
 
-[V4 Economy drive redesign](v4/economy/README.md) · [Compare the two budgets in Excel](v4/economy/Nissen-V4-Economy.xlsx) · [Isaac Sim capture archive](https://github.com/cluster2600/sock_macking_machine/tree/isaac-captures-20261231/captures)
+[V4 Economy drive redesign](v4/economy/README.md) · [Compare the two budgets in Excel](v4/economy/Nissen-V4-Economy.xlsx) · [Isaac Sim capture archive](https://github.com/cluster2600/sock_making_machine/tree/isaac-captures-20261231/captures)
 
 [Watch V4](v4/Nissen-V4.mp4) · [OpenUSD scene](v4/Nissen-V4-USD.zip) · [How the cycle works](v4/README.md) · [Motor and servo shortlist](v4/actuators.md) · [Bill of materials and build cost](v4/cost.md)
 

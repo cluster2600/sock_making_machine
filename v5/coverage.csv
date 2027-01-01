@@ -1,0 +1,132 @@
+row,economy,category,v5,interface,open_fit
+6,Gustav Nissen 84 + 42 ribber,donor,Gustav Nissen 84-slot cylinder + 42-slot ribber,Both beds and hand crank,"Confirm identity, condition, slot pitch and registration"
+7,Cylinder needle spares,provision,Matching cylinder needles,Cylinder grooves and cam track,"Measure shank, butt, hook and latch on donor"
+8,Ribber needle spares,provision,Matching ribber needles,Dial grooves and cam track,Measure original needle and latch clearance
+9,Service kit for donor,provision,"Matched springs, guides, shims and lubricant",Original beds and crank,Inspect wear and confirm material compatibility
+10,40 × 40 L slot 8 aluminium profile,selected,Motedis 40 × 40 L slot 8 profile,Bench and support rails,"Confirm cut list, stiffness and joint loads"
+11,Corner brackets and T-nut fixings,provision,Slot 8 brackets and T-nuts,Profile joints,"Confirm slot series, fastener engagement and moment capacity"
+12,Adjustable isolating feet,provision,Four levelling feet,Bench to floor,Measure installed mass and load distribution
+13,Baseplate and reversible clamps,custom,Tooling plate and removable clamp set,Bench to donor base,"Survey contact pads, datums and safe clamp load"
+14,"Clear polycarbonate, 6 mm",selected,Faserplast 6 mm clear polycarbonate,Outer enclosure,"Review impact containment, openings and panel spans"
+15,Access door fittings,provision,Two door hardware sets,Enclosure to movable panels,Check opening arc and switch alignment
+16,Fixed belt and pinch-point covers,custom,Fixed local covers,Belts and pinch points,Check reach and machine clearances in every position
+17,Crank kit • 1-CLTES20,selected,1 × STEPPERONLINE 1-CLTES20,Crank via CL57TE and reducer,"Measure start, reversal and sustained torque at speed"
+18,EG23-G5-D8 planetary reducer,selected,STEPPERONLINE EG23-G5-D8,5:1 gearbox to supported crank hub,"Check shaft dimensions, key and reversal backlash"
+19,"Crank hub, bracket and drive shaft",custom,"Supported shaft, hub and bracket",Reducer to limiter to crank,Survey donor attachment and coaxiality under load
+20,Adjustable mechanical torque limiter,selected,R+W SK2 size 10,Mechanical slip protection upstream of donor,"Confirm release band, both bores and permissible donor torque"
+21,Support bearings and coupling,provision,Bearings and flexible coupling,Independent crank shaft support,"Measure radial loads, misalignment and available span"
+22,Omron E6B2-CWZ6C 1000P/R 2M,selected,1 × Omron E6B2-CWZ1X 2000P/R 2M,Cam after limiter to differential counter,"Check mounting ratio, index phase and count rate"
+23,"Encoder hub, index flag and mount",custom,"Encoder hub, datum flag and bracket",Cam side of torque limiter,Check runout and flag repeatability in reverse
+24,OSP001602 • 50 mm picker X and Z,selected,2 × STEPPERONLINE LMD11S18BAM10-050 + 2 × DM320T,Picker radial and vertical slides,"Measure stroke, combined payload and backlash at jaw"
+25,Picker slide readouts,selected,2 × RLS LM10IC005EA10F00,Picker slides to two expansion counters,"Specify matching scale lengths, read gaps and reference marks"
+26,Picker motor and sensor extensions,provision,Flexible picker leads,"Drivers, sensors and moving carriage","Confirm pinouts, cable lengths and bend radii"
+27,"Mean Well NDR-240-24, 24 V 10 A",selected,2 × Mean Well NDR-240-24,One supply per DM320T pair,Check load transients and cabinet cooling
+28,DYNAMIXEL XC330-T288-T,selected,1 × ROBOTIS XC330-T288-T,TTL jaw linkage,"Measure grip force, slip and shank damage"
+29,Picker carriage drive • 1-CLTES20,selected,1 × STEPPERONLINE 1-CLTES20,Picker carriage via CL57TE,"Check traverse inertia, reduction and settling"
+30,"Arc rail, belt, pulleys and bearings",provision,Picker arc guide and belt set,Carriage around stationary bed,Map travel and overhead conflicts with dial and feeder
+31,Picker gantry and carriage plates,custom,Picker gantry and stacked slide plates,Vertical slide on radial stage,"Verify overhang, deflection and tip reach"
+32,Compliant jaws and spare tips,custom,"Compliant jaw fingers, pads and pivots",Servo to needle shank,"Test wear, release and neighbouring needle clearance"
+33,Inline force sensor and amplifier,selected,1 × FUTEK LSB200 FSH00104 + IAA100,Picker force through analogue conditioner,"Check range, resolution and alignment against hand pulls"
+34,Vertical retention and counterbalance,provision,Picker counterbalance and retention,Gravity-loaded vertical stage,Prove retention after power loss
+35,VXB 1123-4652 • comb lift,selected,1 × VXB 1123-4652,Comb lift with replacement motor in row 36,Measure loaded stroke and stop margin
+36,23HS30-5004D-E1000-B280,selected,1 × STEPPERONLINE 23HS30-5004D-E1000-B280,Braked comb motor to screw,"Check longer body, shaft fit and holding torque"
+37,CL57TE closed-loop driver,selected,1 × STEPPERONLINE CL57TE,Comb motor and encoder,"Confirm voltage, current and brake sequencing"
+38,CE2-M2-20 • 1.7 m,selected,1 × STEPPERONLINE CE2-M2-20,Comb motor and encoder extension,Verify connector pinout and 1.7 m route
+39,Phoenix Contact 2966171,selected,1 × Phoenix Contact 2966171,Comb brake interface relay,"Check coil load, suppression and release delay"
+40,"Lift adapter, coupling and stops",custom,"Comb motor adapter, coupling and stops",Replacement motor to VXB slide,Check shaft alignment and travel limits
+41,Brake harness and independent catch,provision,Comb brake lead and independent catch,Lift to fixed structure,Test loss of support under maximum load
+42,Reusable comb with 84 fingers,custom,Reusable 84-finger comb,Alternating cylinder and dial loops,"Check catch spacing, finish and clearance on both beds"
+43,Comb cradle and guided release,custom,Comb cradle and stripper plate,Comb to take-down rollers,Verify centring and fabric handoff
+44,Comb release solenoid and spring,selected,1 × ROBOTIS XC330-T288-T,TTL comb release linkage replaces solenoid,Size spring and confirm complete withdrawal
+45,OSP001602 • 100 mm transfer X and Z,selected,2 × STEPPERONLINE LMD11S18BAM10-100 + 2 × DM320T,Transfer radial and vertical slides,Measure live loop path and loaded overhang
+46,Transfer slide readouts,selected,2 × RLS LM10IC005EA10F00,Transfer slides to two expansion counters,"Specify matching scales, read gaps and datum positions"
+47,Transfer motor and sensor extensions,provision,Flexible transfer leads,Shuttle drives and readheads,"Check pinouts, shielding and moving cable travel"
+48,Compliant shuttle and overload sensor,selected,1 × FUTEK LSB200 FSH00104 + IAA100,Compliant shuttle tip to analogue input,Design flexure and prove useful overload resolution
+49,Shuttle indexing drive • 1-CLTES20,selected,1 × STEPPERONLINE 1-CLTES20,Shuttle index via CL57TE,Check settled alignment across all dial slots
+50,Dial lift and park • 1-CLTES20,selected,"1 × STEPPERONLINE 1-CLTES20 for park + 1 × VXB 1123-4652 with 23HS30-5004D-E1000-B280, CL57TE, CE2-M2-20 and Phoenix Contact 2966171",Dial swing and separate braked lift with catch in row 54,"Check screw travel, holding load, supply capacity and swing clearance"
+51,"Index rail, belt and guide bearings",provision,Transfer arc guide and belt set,Shuttle around dial,"Check sweep, guide stiffness and cable route"
+52,Shuttle support and slide brackets,custom,Shuttle support and slide plates,Transfer stages to arc guide,Prove stacked load capacity and positive stops
+53,Transfer forks and latch guides,custom,Transfer forks and guides,"Needle hook, loop and receiving latch",Test both transfer directions on real yarn
+54,"Dial lift guides, screw and brake",provision,"Dial lift adapter, brake harness and independent catch",Braked assembly in row 50 to frame,Measure holding load and verify power-loss retention
+55,"Ribber cradle, stops and phase lock",custom,Ribber cradle and phase lock,Returning dial to cylinder,Measure docking repeatability and bed clearance
+56,Latch opener and dial detent actuators,selected,2 × ROBOTIS XC330-T288-T,TTL latch opener and dial detent,"Verify return springs, stroke and locked position"
+57,Shuttle Z retention,provision,Shuttle vertical restraint,Transfer Z stage,Test support and travel limits with payload
+58,Cone stands and ceramic guides,provision,Twin cone stands and ceramic guides,Blue-grey and red feed paths,Check drag and unwind clearance
+59,Yarn dancer and tensioner,provision,Two passive dancers and tensioners,Yarn storage on reversals,Measure slack and travel at both turn points
+60,Yarn break and motion detector,selected,2 × Eltex UPG 16730,Optocoupler movement signals for both yarns,Verify sensitivity and distinguish planned pauses
+61,Tension transducer and amplifier,selected,2 × SCHMIDT FS1-50,One analogue tension signal per yarn,Match output range and calibrate with actual yarn
+62,Feeder carriage with two guides,custom,Two-guide feeder carriage,Lift and colour selection linkage,Check guide height and parked yarn clearance
+63,Feeder lift and selection actuators,selected,2 × ROBOTIS XC330-T288-T,TTL feeder lift and selector,Measure stroke and verify changeover under tension
+64,Tail clamps and cutting blades,selected,2 × ROBOTIS XC330-T288-T + 2 × Orbit YC05,TTL tail clamps and 24 V cutters,"Verify yarn against 700 dtex limit, tail hold and cut"
+65,Tail tuck finger and linkage,custom,Tail tuck finger,Driven by feeder linkage,Test tucked tail retention and snag risk
+66,Take-down drive • 1-CLTES20,selected,1 × STEPPERONLINE 1-CLTES20,Take-down roller via CL57TE,"Measure traction, speed and reversal transients"
+67,"Soft rollers, guides and preload",custom,Soft nip rollers and guides,Fabric from comb to roller set,Establish preload without marking the fabric
+68,Take-down load sensor and release,selected,1 × FUTEK LSB200 FSH00104 + IAA100 and 1 × ROBOTIS XC330-T288-T,Analogue roller force and TTL nip release,"Check load path, calibration and full release"
+69,VXB 1123-4652 • crown lift,selected,1 × VXB 1123-4652,Crown lift with replacement motor in row 70,Verify usable stroke and overtravel under load
+70,23HS30-5004D-E1000-B280,selected,1 × STEPPERONLINE 23HS30-5004D-E1000-B280,Braked crown motor to screw,"Verify body envelope, shaft and holding torque"
+71,CL57TE closed-loop driver,selected,1 × STEPPERONLINE CL57TE,Crown motor and encoder,"Check current, heating and brake sequencing"
+72,CE2-M2-20 • 1.7 m,selected,1 × STEPPERONLINE CE2-M2-20,Crown motor and encoder extension,Check 1.7 m route and moving cable life
+73,Phoenix Contact 2966171,selected,1 × Phoenix Contact 2966171,Crown brake interface relay,"Check coil load, suppression and release delay"
+74,"Lift adapter, coupling and stops",custom,"Crown motor adapter, coupling and stops",Replacement motor to VXB slide,Measure alignment and stop margins
+75,Brake harness and independent catch,provision,Crown brake lead and independent catch,Carrier to support frame,Prove retention with fabric and crown
+76,Split crown and 84 hook seats,custom,Split crown with 84 hook seats,Two halves to folding hinge,Survey needle circle and folded registration
+77,Polished hooks and keepers,custom,84 polished hooks and 12 spares,Cylinder loops to crown,Test missed or double pickups and abrasion
+78,Loop retainers and strip actuators,selected,2 × ROBOTIS XC330-T288-T,TTL retainer and stripper per half,Verify secure capture and simultaneous release
+79,Carrier travel drive • 1-CLTES20,selected,1 × STEPPERONLINE 1-CLTES20,Horizontal carrier drive via CL57TE,Measure stroke and loaded docking repeatability
+80,"Carrier guide, belt and cable track",provision,"Carrier rail, belt and cable track",Needle bed to linker,Check travel and suspended fabric clearance
+81,Pickup carriage and dock,custom,Pickup carriage and dock,Positive location at both stations,Design clamp and prove repeatable registration
+82,1-CL42T-S04-V41 • fold and index,selected,2 × STEPPERONLINE 1-CL42T-S04-V41,Separate fold and index drives,Check loaded torque and absolute target resolution
+83,20T and 84T belt reductions,selected,"2 × GT2 sets with 20T 5 mm bore, 80T 8 mm bore and 200-2GT-6 belt",4:1 fold and index reductions using absolute targets,"Verify shaft fits, centre distance, wrap and belt load"
+84,Fold latch and cable extensions,provision,"Fold latch, release and drive extensions",Hinge stop and moving leads,Confirm positive retention and controlled release
+85,"Fold hinge, bearings and stops",custom,Fold hinge and stops,Rear half to front half of crown,Check alignment of all 42 opposed pairs
+86,Index arc carriage and output hub,custom,Linker index arc and hub,Output pulley to sewing head,Measure bearing loads and position under belt tension
+87,Output encoders and interfaces,selected,2 × Omron E6B2-CWZ1X 2000P/R 2M,Fold and index outputs to differential counters,"Check phasing, mounting and required settled accuracy"
+88,Linker stitch drive • 1-CLTES20,selected,1 × STEPPERONLINE 1-CLTES20,Stitch cam drive via CL57TE,Measure peak loads and verify needle withdrawal
+89,"Needle bar, looper and timed cams",custom,"Needle bar, looper and timed cams",Stitch drive to opposed loops,"Prove timing, clearance and seam quality"
+90,"Thread path, tensioner and detector",selected,1 × Eltex UPG 16730,Linker thread motion to optocoupler input,Select tensioner and verify intermittent thread detection
+91,"Seam lock, clamp and trimming unit",selected,1 × ROBOTIS XC330-T288-T + 1 × Orbit YC05,TTL seam clamp and 24 V trimmer,Design lock mechanism and verify cut and seam retention
+92,Release pusher and fabric chute,selected,1 × ROBOTIS XC330-T288-T,TTL discharge pusher into chute,Size linkage and chute for a snag-free exit
+93,"Bin, mount and photoelectric sensor",selected,Omron E3Z-T61 2M,Through-beam NPN receiver at bin,Design mount and verify one detection per released sock
+94,Jetson Orin Nano Super Developer Kit,selected,NVIDIA Jetson Orin Nano Super 945-13766-0005-000,Camera processing and logging,Verify throughput and thermal margin on target
+95,"NVMe, mounting and filtered airflow",selected,"Kingston NV3 SNV3S/500G, mounts and filtered cooling",Jetson to cabinet,"Size storage, clearances and lint filtration"
+96,OV9281 mono USB camera,selected,4 × Waveshare 31671 OV9281,"USB views of bed, transfer, pickup and seam","Verify simultaneous capture, focus and occlusions"
+97,"Lens, lighting and mount sets",provision,Four optical mounts and light sets,Each camera to work area,"Check magnification, contrast and glare on yarn"
+98,Calibration targets and trigger I/O,provision,Calibration targets and timing interface,Exposure to observation timestamps,Verify trigger support or measure capture latency
+99,Industrial USB hub and data cables,selected,StarTech ST7300USBME,Powered USB hub to Jetson,"Prove four-camera bandwidth, power and cable routing"
+100,Siemens S7-1200 G2 CPU 1212C,selected,Siemens S7-1200 G2 CPU 1212C 6ES7212-1AG50-0XB0,Sequence logic and analogue module,"Confirm handshake, watchdog and fault behaviour"
+101,Coordinated motion controller,selected,ZMotion ZMC416BE,16 pulse axes and three rotary counters,Verify OUT2/3 level and timing for axis 16
+102,Pulse and encoder expansion,selected,2 × ZMotion ZIO16082M,Four expansion ports assigned to linear encoders,"Verify CAN timing, pinouts and count limits"
+103,Expansion digital I/O,selected,1 × ZMotion ZIO1616M-PNP plus digital I/O on row 102 modules,CAN digital expansion replaces five generic cards,Complete channel map and match NPN or PNP polarity
+104,Analogue acquisition,selected,Siemens SM 1231 AI 8 × 14 bit 6ES7231-4HF50-0XB0,Three force and two tension signals to G2 PLC,"Validate ranges, sample rates and signal conditioning"
+105,ROBOTIS U2D2 902-0132-000,selected,ROBOTIS U2D2 902-0132-000,USB to TTL data for 13 servos,"Verify bus loading, addresses and round-trip latency"
+106,Isolated serial and network links,selected,SCALANCE XB005 6GK5005-0BA00-1AB2 with isolation still to specify,"PLC, motion controller and vision host","Confirm protocols, isolation and failure detection"
+107,Engineering software and licences,provision,PLC and motion engineering software,Controller configuration and diagnostics,"Check edition, runtime and firmware support"
+108,"Operator panel, jog and indicators",selected,"KTP400 Basic 6AV2123-2DB03-0AX0, separate jog and indicators pending",Local mode and jog requests,Define operating modes and restart behaviour
+109,SICK IMF08-02BPSNC0S,selected,12 × SICK IMF08-02BPSNC0S,Datum and presence inputs,"Verify sensing targets, gaps and polarity"
+110,"Sensor leads, brackets and flags",selected,12 × SICK YF2A14-020VB3XLEAX with brackets to size,Proximity sensors to machine,Measure flag positions and cable routes
+111,End switches and leads,selected,14 × Omron D4F-102-3D,Slide end contacts to digital inputs,Map all stops including third lift and verify overtravel
+112,"Mean Well NDR-120-24, 24 V 5 A",selected,Mean Well NDR-120-24,24 V control supply,Confirm connected loads and startup margin
+113,"Mean Well NDR-240-24, 24 V 10 A",selected,4 × Mean Well NDR-240-24,"Lift drives, fold, index and auxiliaries",Recalculate simultaneous demand including third lift
+114,Regulated jaw rail and injection,selected,Mean Well LRS-350-12 set to 11.1 V + MDR-20-5,Fused servo branches and separate 5 V encoder rail,"Check adjustment, peak loads, voltage drops and backfeed"
+115,Load suppression and brake energy,provision,Suppression and brake energy management,Drive rails and inductive loads,Quantify transients and regenerative energy
+116,Rittal AX 1038000 cabinet,selected,2 × Rittal AX 1038000,Control and drive enclosures,"Check equipment layout, cable space and heat"
+117,"Ventilation, glands and backplates",provision,Two enclosure fit-out sets,"Glands, filtered ventilation and backplates",Verify lint ingress and heat removal
+118,Incoming power and isolation,provision,"Inlet, filter, lockable isolation and protection",Swiss supply to cabinets,"Confirm site supply, inrush and isolation requirements"
+119,Distribution and branch protection,provision,"Distribution, bonding and branch protection",Cabinet rails and field circuits,"Rate conductors, protective devices and fault capacity"
+120,Harnesses and connectors,provision,"Harnesses, terminals and connectors",Cabinet to field equipment,"Confirm pinouts, separation and circuit schedule"
+121,Moving cable management,provision,Moving cable carriers and restraints,Both tool carriages and lifts,"Check flex rating, travel and bend radii"
+122,Solenoid and brake outputs,provision,Output interfaces and suppression,Three cutters and lift brake circuits,"Verify current, isolation and response including row 50"
+123,Pilz PNOZ X2.8P 777301,selected,3 × Pilz PNOZ X2.8P 777301,Emergency stop and two guard monitoring functions,"Validate architecture, fault response and reset"
+124,Schneider XALK178G emergency stop,selected,2 × Schneider Electric XALK178G,Operator and service emergency stops,"Verify reach, channel wiring and measured stopping time"
+125,Telemecanique XCSPA492,selected,2 × Telemecanique XCSPA492,Non-locking access door interlocks,Compare stopping and access times before deciding locking
+126,Switch keys and protective mounts,selected,2 × Telemecanique XCSZ11 with mounts to design,Door actuators to interlocks,Specify key geometry and resistance to defeat
+127,Schneider LC1D09BD 24 V,selected,2 × Schneider Electric LC1D09BD,Drive energy contactors with 24 V coils,"Check switching duty, feedback and residual energy"
+128,"Safety reset, feedback and locking",provision,"Monitored reset, feedback and guard locking as required",Independent protective circuit,Assess hazards and validate restart prevention
+129,Three-needle hand fixture,excluded,Three-needle fixture,Bench trial only,Match measured pitch and retaining spring
+130,SAUTER FK 50 hand gauge,excluded,SAUTER FK 50 gauge candidate,Hand pull tests only,Confirm calibration and useful resolution
+131,Torque logger hire and adapters,excluded,Torque logger hire and adapters,Donor characterisation only,"Confirm range, coupling and sampling rate"
+132,Transfer and opposed-loop test jigs,excluded,Transfer and seam jigs,Bench trials only,Prove both transfer directions and opposed-loop stitch
+133,Bench metrology and alignment aids,excluded,Metrology and alignment kit,Commissioning tools only,Check range and calibration
+134,Trial knitting yarn,excluded,Two trial yarn cones,Development consumables,"Verify yarn size, elasticity and cutter compatibility"
+135,"Linker thread, blades and needles",excluded,"Thread, blades and spare needles",Test consumables,Match sewing head and yarn
+136,Shop consumables and fixings,excluded,Shop consumables and fixings,Workshop supplies only,Specify material compatibility and quantities

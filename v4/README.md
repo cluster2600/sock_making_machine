@@ -4,7 +4,7 @@
 
 [One-machine cost](cost.md) · [Editable bill of materials](Nissen-V4-BOM.xlsx) · [Priced parts CSV](Nissen-V4-BOM.csv)
 
-[Lower-cost drive design](economy/README.md) · [Compare costs in Excel](economy/Nissen-V4-Economy.xlsx) · [Original render inputs and 935 captures](https://github.com/cluster2600/sock_macking_machine/tree/isaac-captures-20261231/captures/v4)
+[Lower-cost drive design](economy/README.md) · [Compare costs in Excel](economy/Nissen-V4-Economy.xlsx) · [Original render inputs and 935 captures](https://github.com/cluster2600/sock_making_machine/tree/isaac-captures-20261231/captures/v4)
 
 [![A folding ring holds corresponding red toe loops under the linking head](preview.jpg)](Nissen-V4.mp4)
 
